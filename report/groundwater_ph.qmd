@@ -1,0 +1,40 @@
+---
+title: "Groundwater pH in North East England"
+author: "Asad Ullah Khan"
+---
+# Project setup check
+
+In this section we will check that, Is the report can access the project files or not.
+
+```{r}
+#| label: setup
+#| include: false
+
+library(readr)
+library(dplyr)
+library(ggplot2)
+```
+
+```{r}
+#| label: check-project-paths
+
+file.exists("data/raw_data/WaterQuality23.csv")
+file.exists("data/raw_data/WaterQuality24.csv")
+file.exists("data/raw_data/WaterQuality25.csv")
+```
+
+# Business understanding
+
+# Data understanding
+
+```{r}
+source("src/01_data_preparation.R")
+```
+
+# Data preparation
+
+# Modelling and analysis
+
+# Evaluation
+
+# Deployment and communication
