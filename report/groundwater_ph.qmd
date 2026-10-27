@@ -27,15 +27,59 @@ file.exists("data/raw_data/WaterQuality25.csv")
 
 My stakeholder is a climate change researcher, and currently want to analyze the water quality in the area **NORTH EAST - NORTHUMBERLAND DURHAM AND TEES** specificily in groundwater of that area and he want to analyze pH level of water. 
 
-The research question of the stakeholder is **How did water pH level's vary from 2023 to 2025 across monitering locations in the area NORTH EAST - NORTHUMBERLAND DURHAM AND TEES and sub area GroundWater North East Area's in North England?**
+The research question of the stakeholder is **"How did water pH level's vary from 2023 to 2025 across monitering locations in the area NORTH EAST - NORTHUMBERLAND DURHAM AND TEES and sub area GroundWater North East Area's in North England?"**
 
-The stakeholder care about it, because he is a researcher and want to know and explore the water quality of that subarea, that is it effected or not. If yes so they might then investigate it further, why it effected and how we can make the pH level normal in water and what is the **relationship of climate change and water pH level**.
+The stakeholder care about it, because he is a researcher and want to know and explore the water quality of that subarea, that is it effected or not. If yes so they might then investigate it further, why it effected and how we can make the pH level normal in water and what is the **relationship of climate change and water pH level.**
+
+According to the stakeholder the success cirteria is the following:
+
+- Present clear summary of relevant data, which is easily understandable.
+- Present clear Visualization of water quality with respect to time of North East( Northumberland, durham and tesside) report.
+- After getting summaries and visualization they have the idea or conclusion that what happen with respect to time to the water quality in that specific area, Is it's pH level become worst over-time or good.
 
 # Data understanding
+
+We are mainly working on three dataset's having the data of water quality across north england regions, so each dataset is the record of each year. As we know that our client is interested in the data from 2023 to 2025, so we will look that dataset. This dataset's having same attributes, following below attributes:
+
+The three datasets have the same column names and order. Their attributes are listed below:
+
 
 ```{r}
 source("src/01_data_preparation.R")
 ```
+
+```{r}
+#| label: tbl-dataset-attributes
+#| tbl-cap: "Attributes shared by the three datasets."
+#| echo: false
+
+stopifnot(
+  identical(names(raw_data_23), names(raw_data_24)),
+  identical(names(raw_data_23), names(raw_data_25))
+)
+
+dataset_attributes <- tibble::tibble(
+  Attribute = names(raw_data_23)
+)
+
+knitr::kable(dataset_attributes)
+```
+
+Whereas our interest is according to the stakeholder requirements are the following:
+
+1. samplingPoint.region
+2. samplingPoint.area
+3. samplingPoint.subArea
+4. phenomenonTime
+5. samplingPurpose
+6. sampleMaterialType
+7. determinand.notation
+8. determinand.prefLabel
+9. result
+10. unit
+
+This dataset's are sourced from [water quality data (https://environment.data.gov.uk/water-quality)]. Where, there is data relevent to the water quality of United Kingdom, where we download our three dataset's as well from there.
+
 
 # Data preparation
 
