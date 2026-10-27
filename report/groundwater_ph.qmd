@@ -25,6 +25,12 @@ file.exists("data/raw_data/WaterQuality25.csv")
 
 # Business understanding
 
+My stakeholder is a climate change researcher, and currently want to analyze the water quality in the area **NORTH EAST - NORTHUMBERLAND DURHAM AND TEES** specificily in groundwater of that area and he want to analyze pH level of water. 
+
+The research question of the stakeholder is **How did water pH level's vary from 2023 to 2025 across monitering locations in the area NORTH EAST - NORTHUMBERLAND DURHAM AND TEES and sub area GroundWater North East Area's in North England?**
+
+The stakeholder care about it, because he is a researcher and want to know and explore the water quality of that subarea, that is it effected or not. If yes so they might then investigate it further, why it effected and how we can make the pH level normal in water and what is the **relationship of climate change and water pH level**.
+
 # Data understanding
 
 ```{r}
