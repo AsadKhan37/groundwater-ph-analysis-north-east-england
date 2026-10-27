@@ -41,8 +41,11 @@ According to the stakeholder the success cirteria is the following:
 
 We are mainly working on three dataset's having the data of water quality across north england regions, so each dataset is the record of each year. As we know that our client is interested in the data from 2023 to 2025, so we will look that dataset. This dataset's having same attributes, following below attributes:
 
-The three datasets have the same column names and order. Their attributes are listed below:
+This dataset's are sourced from [water_quality_data](https://environment.data.gov.uk/water-quality). Where, there is data relevent to the water quality of United Kingdom, where we download our three dataset's as well from there.
 
+## Discussion about Dataset Variable's
+
+The three datasets have the same column names and order, whereas each having 17 variables or attributes, however following are the variable's we have in the dataset:
 
 ```{r}
 source("src/01_data_preparation.R")
@@ -65,6 +68,35 @@ dataset_attributes <- tibble::tibble(
 knitr::kable(dataset_attributes)
 ```
 
+Let's discuss the each variable now one by one:
+
+### id:
+
+This variable tell us about that, that having a unique ID assigned to each data in the dataset, where you can access specific data from by just pasting that link in the browser.
+
+### samplingPoint.notation:
+
+This is the vatiable in the dataset which tell us about notation that where the sampling data is being collected. So against each there is nototation code, just to track which location this is.
+
+### samplingPoint.prefLabel:
+
+
+
+### samplingPoint.longitude
+### samplingPoint.latitude
+### samplingPoint.region
+### samplingPoint.area
+### samplingPoint.subArea
+### samplingPoint.samplingPointStatus
+### samplingPoint.samplingPointType
+### phenomenonTime
+### samplingPurpose
+### sampleMaterialType
+### determinand.notation
+### determinand.prefLabel
+### result
+### unit
+
 Whereas our interest is according to the stakeholder requirements are the following:
 
 1. samplingPoint.region
@@ -78,8 +110,9 @@ Whereas our interest is according to the stakeholder requirements are the follow
 9. result
 10. unit
 
-This dataset's are sourced from [water quality data (https://environment.data.gov.uk/water-quality)]. Where, there is data relevent to the water quality of United Kingdom, where we download our three dataset's as well from there.
+## Data Quality Issues
 
+So there is no issue's like there is no null or zero
 
 # Data preparation
 
