@@ -48,7 +48,7 @@ This dataset's are sourced from [water_quality_data](https://environment.data.go
 The three datasets have the same column names and order, whereas each having 17 variables or attributes, however following are the variable's we have in the dataset:
 
 ```{r}
-source("src/01_data_preparation.R")
+source("src/02_data_preparation.R")
 ```
 
 ```{r}
@@ -112,8 +112,24 @@ Whereas our interest is according to the stakeholder requirements are the follow
 
 ## Data Quality Issues
 
-So there is no issue's like there is no null or zero
+The Quality of data we have checked step by step, following are the step by step of quality check:
 
+### Missing and Null values
+
+We find that there is no missing or null values in the data.
+```{r}
+source("src/01_data_inspecting.R")
+```
+```{r}
+#| echo: false
+null_values_summary_23 <- summarise_missing_values(data_23)
+knitr::kable(
+  null_values_summary_23, 
+  caption = "Water Quality 23 Missing and Null data summary."
+)
+```
+
+### Zero values in a dataset
 # Data preparation
 
 # Modelling and analysis
