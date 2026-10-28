@@ -7,7 +7,7 @@ file_path_25 <- "data/raw_data/WaterQuality25.csv"
 file_path_24 <- "data/raw_data/WaterQuality24.csv"
 file_path_23 <- "data/raw_data/WaterQuality23.csv"
 
-# Reading the csv files and storring in variable
+# Reading the csv files and storing in variable
 raw_data_25 <- read.csv(file_path_25)
 raw_data_24 <- read.csv(file_path_24)
 raw_data_23 <- read.csv(file_path_23)
@@ -87,9 +87,9 @@ View(filtered_data_table)
 unique(filtered_data_23$determinand.notation)
 
 # now, I have to filter the data to extract the pH notation data
-filtered_pH_23 = filter(filtered_data_23, filtered_data_23$determinand.notation == 61)
-filtered_pH_24 = filter(filtered_data_24, filtered_data_24$determinand.notation == 61)
-filtered_pH_25 = filter(filtered_data_25, filtered_data_25$determinand.notation == 61)
+filtered_pH_23 = filter(filtered_data_23, filtered_data_23$determinand.notation == 61 | filtered_data_23$determinand.notation == 0061)
+filtered_pH_24 = filter(filtered_data_24, filtered_data_24$determinand.notation == 61 | filtered_data_24$determinand.notation == 0061)
+filtered_pH_25 = filter(filtered_data_25, filtered_data_25$determinand.notation == 61 | filtered_data_25$determinand.notation == 0061)
 
 # now storing result's in table 
 filtered_data_notation = tibble(

@@ -13,6 +13,12 @@ In this section we will check that, Is the report can access the project files o
 library(readr)
 library(dplyr)
 library(ggplot2)
+library(tibble)
+library(knitr)
+
+source("src/01_data_inspecting.R")
+source("src/02_data_preparation.R")
+source("src/03_preprocessing_and_feature_engineering.R")
 ```
 
 ```{r}
@@ -97,40 +103,255 @@ This is the vatiable in the dataset which tell us about notation that where the 
 ### result
 ### unit
 
-Whereas our interest is according to the stakeholder requirements are the following:
-
-1. samplingPoint.region
-2. samplingPoint.area
-3. samplingPoint.subArea
-4. phenomenonTime
-5. samplingPurpose
-6. sampleMaterialType
-7. determinand.notation
-8. determinand.prefLabel
-9. result
-10. unit
-
 ## Data Quality Issues
 
-The Quality of data we have checked step by step, following are the step by step of quality check:
+We analyze our data to check the quality of the data, whereas as we investigated the following things in the data:
 
-### Missing and Null values
+- Missing values
+- Empty strings
+- Zero values
+- Duplication
+- Validity
 
-We find that there is no missing or null values in the data.
+### Missing Values
+
+
 ```{r}
-source("src/01_data_inspecting.R")
-```
-```{r}
+#| label: tbl-missing-summary
+#| tbl-cap: "Missing values across the three datasets (2023–2025)."
 #| echo: false
-null_values_summary_23 <- summarise_missing_values(data_23)
-knitr::kable(
-  null_values_summary_23, 
-  caption = "Water Quality 23 Missing and Null data summary."
+
+missing_summary <- bind_rows(
+  "2023" = summarise_missing_values(raw_data_23),
+  "2024" = summarise_missing_values(raw_data_24),
+  "2025" = summarise_missing_values(raw_data_25),
+  .id = "Year"
 )
+
+knitr::kable(missing_summary, digits = 2)
 ```
 
-### Zero values in a dataset
-# Data preparation
+### Empty Strings
+
+
+```{r}
+#| label: tbl-empty-summary
+#| tbl-cap: "Empty strings across the three datasets."
+#| echo: false
+
+empty_summary <- bind_rows(
+  "2023" = summarise_empty_values(raw_data_23),
+  "2024" = summarise_empty_values(raw_data_24),
+  "2025" = summarise_empty_values(raw_data_25),
+  .id = "Year"
+)
+
+knitr::kable(empty_summary)
+```
+
+### Zero Values
+
+
+```{r}
+#| label: tbl-zero-summary
+#| tbl-cap: "Zero values in numeric attributes (2023–2025)."
+#| echo: false
+
+zero_summary <- bind_rows(
+  "2023" = summarise_zero_values(raw_data_23),
+  "2024" = summarise_zero_values(raw_data_24),
+  "2025" = summarise_zero_values(raw_data_25),
+  .id = "Year"
+)
+
+knitr::kable(zero_summary)
+```
+
+### Duplicate Records
+
+
+```{r}
+#| label: tbl-duplicate-summary
+#| tbl-cap: "Duplicate record analysis for 2023–2025."
+#| echo: false
+
+duplicate_summary <- bind_rows(
+  "2023" = summarise_duplicates(raw_data_23),
+  "2024" = summarise_duplicates(raw_data_24),
+  "2025" = summarise_duplicates(raw_data_25),
+  .id = "Year"
+)
+
+knitr::kable(duplicate_summary)
+```
+
+### pH Measurement Validity
+
+
+```{r}
+#| label: tbl-ph-validity
+#| tbl-cap: "pH result classifications across 2023–2025."
+#| echo: false
+
+# Apply result classification to all original observations
+quality_all <- bind_rows(
+  "2023" = check_ph_validity(raw_data_23),
+  "2024" = check_ph_validity(raw_data_24),
+  "2025" = check_ph_validity(raw_data_25),
+  .id = "Year"
+)
+
+# Select pH observations
+ph_data <- quality_all |>
+  filter(
+    as.character(determinand.notation) %in%
+      c("61", "0061")
+  )
+
+# Summarise result types and validity
+ph_validity_summary <- ph_data |>
+  count(
+    Year,
+    Result_Type,
+    pH_Validity,
+    name = "Observations"
+  )
+
+knitr::kable(ph_validity_summary)
+```
+
+# Data Processing
+
+In the data processing we have to filter the data which we needed for our analysis that stakeholder can easily identify what's going on and get direct conclusion from it. 
+The following step's have done for preprocessing or cleaning the data:
+
+## Filtered Data of Sub-Area
+
+We filtered the data by subarea first because we avoid the filtering the data by area and region because there having no same name regions or area's in the dataset. Below are the result's of filtering the data according to the sub-area:
+
+## Filtered Data of Sub-Area
+
+The original datasets contained water-quality
+observations from multiple monitoring areas.
+
+To focus on the stakeholder's research requirements,
+observations from the selected groundwater sub-area
+were extracted.
+
+The geographic labels associated with this sub-area
+were also examined to verify the study area.
+
+```{r}
+#| label: tbl-filtered-subarea
+#| tbl-cap: "Geographic filtering summary (2023–2025)."
+#| echo: false
+
+subarea_summary <- filtered_data_table |>
+  mutate(Retained_Percentage = round(
+      (Filtered_data_rows /
+         Unfiltered_data_total_rows) * 100,
+      2
+    )
+  )
+
+knitr::kable(subarea_summary)
+```
+
+## Filtering data of pH
+
+Now in this we filtered the data to get the pH level data of that specific sub-area, following below are the summary of the filtered data:
+
+```{r}
+#| label: tbl-filtered-ph
+#| tbl-cap: "Number of pH observations retained after filtering."
+#| echo: false
+
+ph_filter_summary <- filtered_data_notation |>
+  mutate(
+    Retained_Percentage = round(
+      (Filtered_data_rows /
+         Unfiltered_data_total_rows) * 100,
+      2
+    )
+  )
+
+knitr::kable(ph_filter_summary)
+```
+
+```{r}
+#| label: fig-ph-filtering
+#| fig-cap: "Comparison of groundwater observations and selected pH observations."
+
+ph_filter_summary |>
+  ggplot(
+    aes(x = factor(Year))
+  ) +
+  geom_col(
+    aes(y = Unfiltered_data_total_rows),
+    fill = "grey75",
+    width = 0.65
+  ) +
+  geom_col(
+    aes(y = Filtered_data_rows),
+    fill = "steelblue",
+    width = 0.4
+  ) +
+  labs(
+    title = "Groundwater Data Selection",
+    x = "Year",
+    y = "Number of observations"
+  ) +
+  theme_minimal()
+
+```
+
+## Feature Selection
+
+We removed the irrelevant feature's which didn't having any relation with our result's or not useful for our analysis.
+
+```{r}
+#| label: tbl-feature-selection
+#| tbl-cap: "Features retained and removed during preprocessing."
+#| echo: false
+
+# getting the original and preprocessed feature names
+original_features <- names(pH_data_23_to_25)
+selected_features <- names(combined_ph)
+
+# creating a summary table of feature selection
+feature_summary <- tibble(
+  Feature = original_features,
+
+  Decision = ifelse(
+    original_features %in% selected_features,
+    "Retained",
+    "Removed"
+  )
+)
+
+knitr::kable(feature_summary)
+```
+
+## Feature engineering of phenomenonTime
+
+As per the requirement of the client we have now to do the feature engineering of the **phenomenonTime** variable of the dataset, and will create a new feature name **Year**.
+
+```{r}
+#| label: tbl-year-summary
+#| tbl-cap: "Year distribution after feature engineering."
+#| echo: false
+
+# checking the number of observations for each year
+year_summary <- combined_ph |>
+  count(Year, name = "Total_Observations") |>
+  arrange(Year)
+
+knitr::kable(year_summary)
+```
+
+### Pre-Processing data
+
+
 
 # Modelling and analysis
 
