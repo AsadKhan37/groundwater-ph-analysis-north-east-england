@@ -20,15 +20,23 @@ combined_ph <- combined_ph |>
     )
   )
 
-# Rremoving the columns that are not needed for our analysis
+# removing the columns that are not needed for our analysis
 combined_ph <- combined_ph |>
   select(
     -id,
     -samplingPoint.samplingPointStatus,
     -phenomenonTime,
     -determinand.notation,
-    -unit
+    -unit,
+    -result,
+    -Result_Original,
+    -Result_Operator,
+    -Numeric_Value,
+    -Result_Type
   )
+
+
+
 
 # Save the dataset after removing unnecessary columns
 write.csv(
@@ -39,5 +47,3 @@ write.csv(
 
 # verifying the saved file
 file.exists("data/cleaned_data/combined_pH_23_25_preprocessed.csv")
-
-# make sense of result's

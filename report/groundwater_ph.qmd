@@ -349,10 +349,6 @@ year_summary <- combined_ph |>
 knitr::kable(year_summary)
 ```
 
-### Pre-Processing data
-
-
-
 # Modelling and analysis
 
 # Evaluation
