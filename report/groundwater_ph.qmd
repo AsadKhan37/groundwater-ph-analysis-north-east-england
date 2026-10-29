@@ -54,10 +54,6 @@ This dataset's are sourced from [water_quality_data](https://environment.data.go
 The three datasets have the same column names and order, whereas each having 17 variables or attributes, however following are the variable's we have in the dataset:
 
 ```{r}
-source("src/02_data_preparation.R")
-```
-
-```{r}
 #| label: tbl-dataset-attributes
 #| tbl-cap: "Attributes shared by the three datasets."
 #| echo: false
@@ -364,7 +360,7 @@ If there were any missing values, null or zero values, so we take a step accordi
 
 # Modelling and analysis
 
-For the modeling and analysis, We have to following the following methods:
+For the modeling and analysis, We have to  do the following methods:
 
 ## Annual Descriptive statistics:
 
@@ -377,6 +373,8 @@ It is related to our research question because it will give us insight's about t
 We will use the box plot to compare the pH distribution visually and get some useful insight's easily. It will help us to addressed the research question that **Did the central pH or it's spread change or not?** 
 
 ## Histogram
+
+In this we will using the frequency, that how much the pH_level decreased, increased or in-between the range. It will help us to contribute to the research question and conclusion, that Is the water quality become worse over-time or it improved.
 
 # Evaluation
 
