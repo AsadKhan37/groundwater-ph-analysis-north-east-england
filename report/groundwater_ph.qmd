@@ -91,7 +91,7 @@ We processed the data, we conclude there is no missing values, however below @tb
 ```{r}
 #| label: tbl-missing-summary
 #| tbl-cap: "Missing values across the three datasets (2023–2025)."
-#| echo: false
+#| include: false
 
 missing_summary <- bind_rows(
   "2023" = summarise_missing_values(raw_data_23),
@@ -101,6 +101,33 @@ missing_summary <- bind_rows(
 )
 
 knitr::kable(missing_summary, digits = 2)
+```
+
+```{r}
+#| label: tbl-dataset-attributes
+#| tbl-cap: "Dataset attributes and missing values across 2023–2025."
+#| echo: false
+
+# checking that all datasets have the same attributes
+stopifnot(
+  identical(names(raw_data_23), names(raw_data_24)),
+  identical(names(raw_data_23), names(raw_data_25))
+)
+
+# combining all three datasets for missing value checking
+all_data <- dplyr::bind_rows(
+  raw_data_23,
+  raw_data_24,
+  raw_data_25
+)
+
+# counting missing values for each attribute
+dataset_attributes <- tibble::tibble(
+  Attribute = names(all_data),
+  Missing_Values = colSums(is.na(all_data))
+)
+
+knitr::kable(dataset_attributes)
 ```
 
 ### Empty Values
