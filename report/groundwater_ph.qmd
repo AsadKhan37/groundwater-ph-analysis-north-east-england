@@ -19,6 +19,7 @@ library(knitr)
 source("src/01_data_inspecting.R")
 source("src/02_data_preparation.R")
 source("src/03_preprocessing_and_feature_engineering.R")
+source("src/04_modeling_analysis.R")
 ```
 
 ```{r}
@@ -372,10 +373,204 @@ It is related to our research question because it will give us insight's about t
 
 We will use the box plot to compare the pH distribution visually and get some useful insight's easily. It will help us to addressed the research question that **Did the central pH or it's spread change or not?** 
 
-## Histogram
+## Bar-Chart
 
 In this we will using the frequency, that how much the pH_level decreased, increased or in-between the range. It will help us to contribute to the research question and conclusion, that Is the water quality become worse over-time or it improved.
 
+## Matched monitoring site comparism
+
+In this we have to matched the monitoring site's in the three dataset, which can help us to identify that in how many location's did median pH increased, decreased, or remained approximately equal.
+
+## Groundwater pH Reference Interval
+
+In this we will get the range of good quality water and bad and will compare. It can be addressed our research question strong to tell the stakeholder, Is the water quality of pH level is effected or not with respect to time.
+
 # Evaluation
+
+In this phase, we evaluate the results of our analysis and discuss
+how well they answer the stakeholder's research question.
+
+## Annual Descriptive Statistics
+
+We calculated the mean, median, standard deviation, minimum and
+maximum pH values to compare groundwater pH between 2023 and 2025.
+
+```{r}
+#| label: tbl-annual-ph
+#| tbl-cap: "Annual groundwater pH descriptive statistics (2023–2025)."
+#| echo: false
+
+knitr::kable(annual_ph_summary)
+```
+
+As we can see in the @tbl-annual-ph, that from the 2023 to 2024 the pH-level on of the water was slightly increased, after on in the 2025 the pH level of the water is being decreased as compare to the 2024 year. However, the standard deviation of the three year's also highlight us that in the 2023 the pH level of the that sub-area was very different from each other, but however, in the 2024 and 2025 the pH level of the water is approximately same but more difference from 2023 of both year's, which show's us that the water pH level in the 2023, of some area's was fine but after time it is effecting. However, mean and median just tell us that most of the pH level of that sub-area is near to 7.
+
+## Annual pH Distribution
+
+A boxplot was used to compare the distribution and variation of groundwater pH between 2023, 2024 and 2025.
+
+```{r}
+#| label: fig-annual-ph
+#| fig-cap: "Distribution of groundwater pH from 2023 to 2025."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+
+ggplot(
+  data = valid_ph,
+  aes(x = factor(Year), y = pH_Value)
+) +
+  geom_boxplot(
+    fill = "steelblue",
+    alpha = 0.6,
+    outlier.shape = NA
+  ) +
+  geom_jitter(
+    width = 0.1,
+    alpha = 0.3
+  ) +
+  labs(
+    title = "Groundwater pH Distribution (2023–2025)",
+    x = "Year",
+    y = "pH Level"
+  ) +
+  theme_minimal()
+```
+
+The @fig-annual-ph shows that groundwater pH remained stable means not too much effected  between 2023 and 2025. Whereas, the median is slightly increased from 7.34 in 2023 to 7.40 in 2024 and remain same in the 2025. The main point is that graph show's us a greater variation in the 2023 compared with 2024, where some high and low pH values were been observed across all three year's.
+
+## Matched Monitoring Location Comparison
+
+We compared the annual median pH at monitoring locations observed
+in consecutive years.
+
+The comparisons were performed between 2023–2024 and 2024–2025.
+
+A positive difference was classified as an increase, a negative
+difference as a decrease, and a zero difference as unchanged.
+
+```{r}
+#| label: tbl-ph-change
+#| tbl-cap: "Year-to-year comparison of groundwater pH at matched monitoring locations."
+#| echo: false
+
+knitr::kable(ph_change_summary)
+```
+
+## Visualization of pH Changes
+
+A bar chart was used to show the number of monitoring locations
+where the median pH increased, decreased or remained unchanged
+between consecutive years.
+
+```{r}
+#| label: fig-ph-change
+#| fig-cap: "Changes in median groundwater pH at matched monitoring locations."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+
+# preparing the comparison summary for visualization
+ph_plot_summary <- bind_rows(
+  ph_change_summary |>
+    transmute(
+      Comparison,
+      Change = "Increased",
+      Locations = Increased
+    ),
+
+  ph_change_summary |>
+    transmute(
+      Comparison,
+      Change = "Decreased",
+      Locations = Decreased
+    ),
+
+  ph_change_summary |>
+    transmute(
+      Comparison,
+      Change = "Unchanged",
+      Locations = Unchanged
+    )
+)
+
+# plotting the monitoring location changes
+ggplot(
+  data = ph_plot_summary,
+  aes(x = Comparison, y = Locations, fill = Change)
+) +
+  geom_col(
+    position = "dodge",
+    width = 0.7
+  ) +
+  labs(
+    title = "Groundwater pH Changes Between Years",
+    x = "Year Comparison",
+    y = "Number of Monitoring Locations",
+    fill = "pH Change"
+  ) +
+  theme_minimal()
+```
+
+The @fig-ph-change shows the changes in the median of the pH at the monitering location. However, between the 2023 and 2024, pH increased at 18 locations, and decrease in 12 locations and not changed in the 3 locations. While, 2024 to 2025, pH increase in the 17 locations, and decrease at 22 location's and the unchanged is same to 2023 to 2024 which is 3. So increased in the first period and then decreased in the second period.
+
+## Groundwater pH Reference Interval
+
+A reference interval of 6.5–8.5 was selected to explore
+how recorded groundwater pH varied across monitoring locations.
+
+The number and percentage of locations within this interval
+were compared between 2023 and 2025.
+
+```{r}
+#| label: tbl-ph-range
+#| tbl-cap: "Monitoring locations classified by annual median pH using a selected reference interval."
+#| echo: false
+
+knitr::kable(ph_range_summary)
+```
+
+## Evaluation of the Research Question
+
+### What do the results say about the research question?
+
+The result's show that the groundwater pH level of water is relatively been stable between 2023 to 2025. However, the median is increased but not too much slight from 7.34 to 7.40.
+
+
+
+### Were the success criteria achieved?
+
+The main descriptive objectives were achieved by preparing relevant
+groundwater pH data, producing statistical summaries and creating
+visualizations of annual and monitoring-location changes.
+
+However, pH measurements alone are not sufficient to determine
+whether overall groundwater quality became better or worse.
+
+### How reliable are the results and what are the limitations?
+
+The analysis uses numerical pH measurements and compares matching
+monitoring locations, which helps make the comparisons more reliable.
+
+However, the analysis has some limitations:
+
+- Only three years of data were analysed.
+- The number of observations and monitoring locations differed between years.
+- Sampling frequency and seasonal coverage may not be consistent.
+- Small differences in median pH may reflect natural or measurement variation.
+- pH alone cannot explain the causes of water-quality changes.
+
+### How could the analysis be improved in the future?
+
+Future research could include more years of observations and
+compare monitoring locations with consistent sampling records.
+
+Seasonal analysis and additional environmental variables, such
+as temperature, rainfall and other water-quality measurements,
+could also help explain the observed changes.
+
+Appropriate statistical testing could be used to investigate
+whether the differences are statistically significant.
+
 
 # Deployment and communication
