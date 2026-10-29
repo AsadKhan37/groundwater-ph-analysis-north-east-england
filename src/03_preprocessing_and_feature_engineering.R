@@ -32,7 +32,9 @@ combined_ph <- combined_ph |>
     -Result_Original,
     -Result_Operator,
     -Numeric_Value,
-    -Result_Type
+    -Result_Type,
+    -samplingPoint.latitude,
+    -samplingPoint.longitude
   )
 
 

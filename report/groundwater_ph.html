@@ -2213,11 +2213,61 @@ vertical-align: -.125em;
   <ul>
   <li><a href="#project-setup-check" id="toc-project-setup-check" class="nav-link active" data-scroll-target="#project-setup-check"><span class="header-section-number">1</span> Project setup check</a></li>
   <li><a href="#business-understanding" id="toc-business-understanding" class="nav-link" data-scroll-target="#business-understanding"><span class="header-section-number">2</span> Business understanding</a></li>
-  <li><a href="#data-understanding" id="toc-data-understanding" class="nav-link" data-scroll-target="#data-understanding"><span class="header-section-number">3</span> Data understanding</a></li>
-  <li><a href="#data-preparation" id="toc-data-preparation" class="nav-link" data-scroll-target="#data-preparation"><span class="header-section-number">4</span> Data preparation</a></li>
-  <li><a href="#modelling-and-analysis" id="toc-modelling-and-analysis" class="nav-link" data-scroll-target="#modelling-and-analysis"><span class="header-section-number">5</span> Modelling and analysis</a></li>
-  <li><a href="#evaluation" id="toc-evaluation" class="nav-link" data-scroll-target="#evaluation"><span class="header-section-number">6</span> Evaluation</a></li>
-  <li><a href="#deployment-and-communication" id="toc-deployment-and-communication" class="nav-link" data-scroll-target="#deployment-and-communication"><span class="header-section-number">7</span> Deployment and communication</a></li>
+  <li><a href="#data-understanding" id="toc-data-understanding" class="nav-link" data-scroll-target="#data-understanding"><span class="header-section-number">3</span> Data understanding</a>
+  <ul class="collapse">
+  <li><a href="#discussion-about-dataset-variables" id="toc-discussion-about-dataset-variables" class="nav-link" data-scroll-target="#discussion-about-dataset-variables"><span class="header-section-number">3.1</span> Discussion about Dataset Variable’s</a>
+  <ul class="collapse">
+  <li><a href="#dataset-variables-description" id="toc-dataset-variables-description" class="nav-link" data-scroll-target="#dataset-variables-description"><span class="header-section-number">3.1.1</span> Dataset Variables Description</a></li>
+  </ul></li>
+  <li><a href="#data-quality-issues" id="toc-data-quality-issues" class="nav-link" data-scroll-target="#data-quality-issues"><span class="header-section-number">3.2</span> Data Quality Issues</a>
+  <ul class="collapse">
+  <li><a href="#missing-values" id="toc-missing-values" class="nav-link" data-scroll-target="#missing-values"><span class="header-section-number">3.2.1</span> Missing Values</a></li>
+  <li><a href="#empty-values" id="toc-empty-values" class="nav-link" data-scroll-target="#empty-values"><span class="header-section-number">3.2.2</span> Empty Values</a></li>
+  <li><a href="#zero-values" id="toc-zero-values" class="nav-link" data-scroll-target="#zero-values"><span class="header-section-number">3.2.3</span> Zero Values</a></li>
+  <li><a href="#duplicate-records" id="toc-duplicate-records" class="nav-link" data-scroll-target="#duplicate-records"><span class="header-section-number">3.2.4</span> Duplicate Records</a></li>
+  <li><a href="#ph-measurement-validity" id="toc-ph-measurement-validity" class="nav-link" data-scroll-target="#ph-measurement-validity"><span class="header-section-number">3.2.5</span> pH Measurement Validity</a></li>
+  </ul></li>
+  <li><a href="#limitation-in-the-data" id="toc-limitation-in-the-data" class="nav-link" data-scroll-target="#limitation-in-the-data"><span class="header-section-number">3.3</span> Limitation in the Data</a></li>
+  </ul></li>
+  <li><a href="#data-processing" id="toc-data-processing" class="nav-link" data-scroll-target="#data-processing"><span class="header-section-number">4</span> Data Processing</a>
+  <ul class="collapse">
+  <li><a href="#filtered-data-of-sub-area" id="toc-filtered-data-of-sub-area" class="nav-link" data-scroll-target="#filtered-data-of-sub-area"><span class="header-section-number">4.1</span> Filtered Data of Sub-Area</a></li>
+  <li><a href="#filtering-data-of-ph" id="toc-filtering-data-of-ph" class="nav-link" data-scroll-target="#filtering-data-of-ph"><span class="header-section-number">4.2</span> Filtering data of pH</a></li>
+  <li><a href="#feature-selection" id="toc-feature-selection" class="nav-link" data-scroll-target="#feature-selection"><span class="header-section-number">4.3</span> Feature Selection</a></li>
+  <li><a href="#feature-engineering-of-temporal-variable" id="toc-feature-engineering-of-temporal-variable" class="nav-link" data-scroll-target="#feature-engineering-of-temporal-variable"><span class="header-section-number">4.4</span> Feature engineering of Temporal Variable</a></li>
+  <li><a href="#why-we-take-these-steps-of-pre-processing" id="toc-why-we-take-these-steps-of-pre-processing" class="nav-link" data-scroll-target="#why-we-take-these-steps-of-pre-processing"><span class="header-section-number">4.5</span> Why we take these steps of pre-processing?</a></li>
+  <li><a href="#how-do-preprocessing-steps-effect-the-analysis" id="toc-how-do-preprocessing-steps-effect-the-analysis" class="nav-link" data-scroll-target="#how-do-preprocessing-steps-effect-the-analysis"><span class="header-section-number">4.6</span> How do preprocessing steps effect the analysis?</a></li>
+  <li><a href="#assumptions-about-the-data-in-your-processing-steps-and-what-are-they-and-how-do-they-affect-your-analysis" id="toc-assumptions-about-the-data-in-your-processing-steps-and-what-are-they-and-how-do-they-affect-your-analysis" class="nav-link" data-scroll-target="#assumptions-about-the-data-in-your-processing-steps-and-what-are-they-and-how-do-they-affect-your-analysis"><span class="header-section-number">4.7</span> Assumptions about the data in your processing steps and what are they and how do they affect your analysis?</a></li>
+  </ul></li>
+  <li><a href="#modelling-and-analysis" id="toc-modelling-and-analysis" class="nav-link" data-scroll-target="#modelling-and-analysis"><span class="header-section-number">5</span> Modelling and analysis</a>
+  <ul class="collapse">
+  <li><a href="#annual-descriptive-statistics" id="toc-annual-descriptive-statistics" class="nav-link" data-scroll-target="#annual-descriptive-statistics"><span class="header-section-number">5.1</span> Annual Descriptive statistics:</a></li>
+  <li><a href="#boxplots" id="toc-boxplots" class="nav-link" data-scroll-target="#boxplots"><span class="header-section-number">5.2</span> Boxplot’s</a></li>
+  <li><a href="#bar-chart" id="toc-bar-chart" class="nav-link" data-scroll-target="#bar-chart"><span class="header-section-number">5.3</span> Bar-Chart</a></li>
+  <li><a href="#matched-monitoring-site-comparism" id="toc-matched-monitoring-site-comparism" class="nav-link" data-scroll-target="#matched-monitoring-site-comparism"><span class="header-section-number">5.4</span> Matched monitoring site comparism</a></li>
+  <li><a href="#groundwater-ph-reference-interval" id="toc-groundwater-ph-reference-interval" class="nav-link" data-scroll-target="#groundwater-ph-reference-interval"><span class="header-section-number">5.5</span> Groundwater pH Reference Interval</a></li>
+  </ul></li>
+  <li><a href="#evaluation" id="toc-evaluation" class="nav-link" data-scroll-target="#evaluation"><span class="header-section-number">6</span> Evaluation</a>
+  <ul class="collapse">
+  <li><a href="#annual-descriptive-statistics-1" id="toc-annual-descriptive-statistics-1" class="nav-link" data-scroll-target="#annual-descriptive-statistics-1"><span class="header-section-number">6.1</span> Annual Descriptive Statistics</a></li>
+  <li><a href="#annual-ph-distribution" id="toc-annual-ph-distribution" class="nav-link" data-scroll-target="#annual-ph-distribution"><span class="header-section-number">6.2</span> Annual pH Distribution</a></li>
+  <li><a href="#matched-monitoring-location-comparison" id="toc-matched-monitoring-location-comparison" class="nav-link" data-scroll-target="#matched-monitoring-location-comparison"><span class="header-section-number">6.3</span> Matched Monitoring Location Comparison</a></li>
+  <li><a href="#visualization-of-ph-changes" id="toc-visualization-of-ph-changes" class="nav-link" data-scroll-target="#visualization-of-ph-changes"><span class="header-section-number">6.4</span> Visualization of pH Changes</a></li>
+  <li><a href="#groundwater-ph-reference-interval-1" id="toc-groundwater-ph-reference-interval-1" class="nav-link" data-scroll-target="#groundwater-ph-reference-interval-1"><span class="header-section-number">6.5</span> Groundwater pH Reference Interval</a></li>
+  <li><a href="#evaluation-of-the-research-question" id="toc-evaluation-of-the-research-question" class="nav-link" data-scroll-target="#evaluation-of-the-research-question"><span class="header-section-number">6.6</span> Evaluation of the Research Question</a>
+  <ul class="collapse">
+  <li><a href="#what-do-the-results-say-about-the-research-question" id="toc-what-do-the-results-say-about-the-research-question" class="nav-link" data-scroll-target="#what-do-the-results-say-about-the-research-question"><span class="header-section-number">6.6.1</span> What do the results say about the research question?</a></li>
+  <li><a href="#were-the-success-criteria-achieved" id="toc-were-the-success-criteria-achieved" class="nav-link" data-scroll-target="#were-the-success-criteria-achieved"><span class="header-section-number">6.6.2</span> Were the success criteria achieved?</a></li>
+  <li><a href="#how-reliable-are-the-results-and-what-are-the-limitations" id="toc-how-reliable-are-the-results-and-what-are-the-limitations" class="nav-link" data-scroll-target="#how-reliable-are-the-results-and-what-are-the-limitations"><span class="header-section-number">6.6.3</span> How reliable are the results and what are the limitations?</a></li>
+  <li><a href="#how-could-the-analysis-be-improved-in-the-future" id="toc-how-could-the-analysis-be-improved-in-the-future" class="nav-link" data-scroll-target="#how-could-the-analysis-be-improved-in-the-future"><span class="header-section-number">6.6.4</span> How could the analysis be improved in the future?</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#deployment-and-communication" id="toc-deployment-and-communication" class="nav-link" data-scroll-target="#deployment-and-communication"><span class="header-section-number">7</span> Deployment and communication</a>
+  <ul class="collapse">
+  <li><a href="#the-implication-of-the-results-for-the-stakeholder" id="toc-the-implication-of-the-results-for-the-stakeholder" class="nav-link" data-scroll-target="#the-implication-of-the-results-for-the-stakeholder"><span class="header-section-number">7.1</span> The implication of the result’s for the stakeholder</a></li>
+  <li><a href="#how-can-the-results-be-communicated-to-a-non-technical-audience" id="toc-how-can-the-results-be-communicated-to-a-non-technical-audience" class="nav-link" data-scroll-target="#how-can-the-results-be-communicated-to-a-non-technical-audience"><span class="header-section-number">7.2</span> How can the results be communicated to a non-technical audience?</a></li>
+  <li><a href="#overall-story-of-the-analysis" id="toc-overall-story-of-the-analysis" class="nav-link" data-scroll-target="#overall-story-of-the-analysis"><span class="header-section-number">7.3</span> Overall story of the analysis</a></li>
+  </ul></li>
   </ul>
 </nav>
 </div>
@@ -2268,45 +2318,1386 @@ vertical-align: -.125em;
 </section>
 <section id="business-understanding" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Business understanding</h1>
+<p>My stakeholder is a climate change researcher, and currently want to analyze the water quality in the area <strong>NORTH EAST - NORTHUMBERLAND DURHAM AND TEES</strong> specificily in groundwater of that area and he want to analyze pH level of water.</p>
+<p>The research question of the stakeholder is <strong>“How did water pH level’s vary from 2023 to 2025 across monitering locations in the area NORTH EAST - NORTHUMBERLAND DURHAM AND TEES and sub area GroundWater North East Area’s in North England?”</strong></p>
+<p>The stakeholder care about it, because he is a researcher and want to know and explore the water quality of that subarea, that is it effected or not. If yes so they might then investigate it further, why it effected and how we can make the pH level normal in water and what is the <strong>relationship of climate change and water pH level.</strong></p>
+<p>According to the stakeholder the success cirteria is the following:</p>
+<ul>
+<li>Present clear summary of relevant data, which is easily understandable.</li>
+<li>Present clear Visualization of water quality with respect to time of North East( Northumberland, durham and tesside) report.</li>
+<li>After getting summaries and visualization they have the idea or conclusion that what happen with respect to time to the water quality in that specific area, Is it’s pH level become worst over-time or good.</li>
+</ul>
 </section>
 <section id="data-understanding" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Data understanding</h1>
+<p>We are mainly working on three dataset’s having the data of water quality across north england regions, so each dataset is the record of each year. As we know that our client is interested in the data from 2023 to 2025, so we will look that dataset. This dataset’s having same attributes, following below attributes:</p>
+<p>This dataset’s are sourced from <a href="https://environment.data.gov.uk/water-quality">water_quality_data</a>. Where, there is data relevent to the water quality of United Kingdom, where we download our three dataset’s as well from there.</p>
+<section id="discussion-about-dataset-variables" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="discussion-about-dataset-variables"><span class="header-section-number">3.1</span> Discussion about Dataset Variable’s</h2>
+<p>The three datasets have the same column names and order, whereas each having 17 variables or attributes, however following are the variable’s we have in the dataset:</p>
+<section id="dataset-variables-description" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="dataset-variables-description"><span class="header-section-number">3.1.1</span> Dataset Variables Description</h3>
+<ul>
+<li><strong>id:</strong> This is a unique ID for each observation, which also provide a link to access its record online.</li>
+<li><strong>samplingPoint.notation:</strong> A unique code assigned to each monitoring location, helping us identify where samples were collected.</li>
+<li><strong>samplingPoint.prefLabel:</strong> The name or description of the monitoring location.</li>
+<li><strong>samplingPoint.longitude:</strong> Shows the longitude coordinate of the sampling location.</li>
+<li><strong>samplingPoint.latitude:</strong> Shows the latitude coordinate of the sampling location.</li>
+<li><strong>samplingPoint.region:</strong> Tells us which region the monitoring location belongs to.</li>
+<li><strong>samplingPoint.area:</strong> Shows the specific area where the sample was collected.</li>
+<li><strong>samplingPoint.subArea:</strong> Identifies the sub-area of the monitoring location, which help us filter our required groundwater data.</li>
+<li><strong>samplingPoint.samplingPointStatus:</strong> Shows the recorded status of the monitoring point.</li>
+<li><strong>samplingPoint.samplingPointType:</strong> Tells us what type of monitoring point it is.</li>
+<li><strong>phenomenonTime:</strong> Contains the date and time when the water sample was collected.</li>
+<li><strong>samplingPurpose:</strong> Explains the purpose of collecting that specific water sample.</li>
+<li><strong>sampleMaterialType:</strong> Shows the type of material being sampled, such as groundwater or surface water.</li>
+<li><strong>determinand.notation:</strong> A unique code for the measured parameter, such as 61 for pH.</li>
+<li><strong>determinand.prefLabel:</strong> Tells us the name of the measured parameter, like pH.</li>
+<li><strong>result:</strong> Contains the actual measurement result, which may be a numeric value or a qualified result.</li>
+<li><strong>unit:</strong> Shows the measurement unit of the result, where applicable. For example, pH itself is unitless.</li>
+</ul>
+</section>
+</section>
+<section id="data-quality-issues" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="data-quality-issues"><span class="header-section-number">3.2</span> Data Quality Issues</h2>
+<p>We analyze our data to check the quality of the data, whereas as we investigated the following things in the data:</p>
+<ul>
+<li>Missing values</li>
+<li>Empty strings</li>
+<li>Zero values</li>
+<li>Duplication</li>
+<li>Validity</li>
+</ul>
+<section id="missing-values" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="missing-values"><span class="header-section-number">3.2.1</span> Missing Values</h3>
+<p>We processed the data, we conclude there is no missing values, however below <a href="#tbl-missing-summary" class="quarto-xref">Table 1</a> is the summary of the missing values.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;src/01_data_preparation.R&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Rows: 130,389
-Columns: 17
-$ id                                &lt;chr&gt; &quot;https://environment.data.gov.uk/wat…
-$ samplingPoint.notation            &lt;chr&gt; &quot;NE-400A0044&quot;, &quot;NE-400A0048&quot;, &quot;NE-40…
-$ samplingPoint.prefLabel           &lt;chr&gt; &quot;1/22/5/50 LOUGH HOUSE - ESPLEY MORP…
-$ samplingPoint.longitude           &lt;dbl&gt; -1.7384, -1.7097, -1.7097, -1.7097, …
-$ samplingPoint.latitude            &lt;dbl&gt; 55.1993, 55.3451, 55.3451, 55.3451, …
-$ samplingPoint.region              &lt;chr&gt; &quot;NorthEast&quot;, &quot;NorthEast&quot;, &quot;NorthEast…
-$ samplingPoint.area                &lt;chr&gt; &quot;NORTH EAST - NORTHUMBERLAND DURHAM …
-$ samplingPoint.subArea             &lt;chr&gt; &quot;GROUNDWATER - NORTH EAST AREA&quot;, &quot;GR…
-$ samplingPoint.samplingPointStatus &lt;chr&gt; &quot;OPEN&quot;, &quot;OPEN&quot;, &quot;OPEN&quot;, &quot;OPEN&quot;, &quot;OPE…
-$ samplingPoint.samplingPointType   &lt;chr&gt; &quot;GROUNDWATER - BOREHOLE&quot;, &quot;GROUNDWAT…
-$ phenomenonTime                    &lt;chr&gt; &quot;2023-10-05T11:04:00&quot;, &quot;2023-11-07T0…
-$ samplingPurpose                   &lt;chr&gt; &quot;ENVIRONMENTAL MONITORING STATUTORY …
-$ sampleMaterialType                &lt;chr&gt; &quot;GROUNDWATER&quot;, &quot;GROUNDWATER&quot;, &quot;GROUN…
-$ determinand.notation              &lt;int&gt; 7668, 52, 61, 76, 77, 106, 111, 116,…
-$ determinand.prefLabel             &lt;chr&gt; &quot;No flow /No sample&quot;, &quot;Lead, Dissolv…
-$ result                            &lt;chr&gt; &quot;No flow/discharge at sampling point…
-$ unit                              &lt;chr&gt; &quot;Coded Result&quot;, &quot;MICROGRAM PER LITRE…</code></pre>
+<div id="tbl-missing-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-missing-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 1: Missing values across the three datasets (2023–2025).
+</figcaption>
+<div aria-describedby="tbl-missing-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 47%">
+<col style="width: 19%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Year</th>
+<th style="text-align: left;">Column</th>
+<th style="text-align: right;">Missing_Count</th>
+<th style="text-align: right;">Missing_Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">id</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.notation</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.prefLabel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.longitude</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.latitude</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.region</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.area</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.subArea</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.samplingPointStatus</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.samplingPointType</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">phenomenonTime</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPurpose</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">sampleMaterialType</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">determinand.notation</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">determinand.prefLabel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">result</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">unit</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">id</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.notation</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.prefLabel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.longitude</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.latitude</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.region</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.area</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.subArea</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.samplingPointStatus</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.samplingPointType</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">phenomenonTime</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPurpose</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">sampleMaterialType</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">determinand.notation</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">determinand.prefLabel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">result</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">unit</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">id</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.notation</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.prefLabel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.longitude</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.latitude</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.region</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.area</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.subArea</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.samplingPointStatus</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.samplingPointType</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">phenomenonTime</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPurpose</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">sampleMaterialType</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">determinand.notation</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">determinand.prefLabel</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">result</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">unit</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
 </div>
 </div>
 </section>
-<section id="data-preparation" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Data preparation</h1>
+<section id="empty-values" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="empty-values"><span class="header-section-number">3.2.2</span> Empty Values</h3>
+<p>In the data we didn’t find any empty values, below <a href="#tbl-empty-summary" class="quarto-xref">Table 2</a> highlight’s the complete summary.</p>
+<div class="cell">
+<div id="tbl-empty-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-empty-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 2: Empty Values across the three datasets.
+</figcaption>
+<div aria-describedby="tbl-empty-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Year</th>
+<th style="text-align: left;">Column</th>
+<th style="text-align: right;">Empty_Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">id</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.notation</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.prefLabel</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.region</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.area</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.subArea</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.samplingPointStatus</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.samplingPointType</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">phenomenonTime</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPurpose</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">sampleMaterialType</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">determinand.prefLabel</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">result</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">unit</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">id</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.notation</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.prefLabel</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.region</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.area</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.subArea</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.samplingPointStatus</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.samplingPointType</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">phenomenonTime</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPurpose</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">sampleMaterialType</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">determinand.prefLabel</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">result</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">unit</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">id</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.notation</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.prefLabel</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.region</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.area</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.subArea</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.samplingPointStatus</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.samplingPointType</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">phenomenonTime</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPurpose</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">sampleMaterialType</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">determinand.prefLabel</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">result</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">unit</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="zero-values" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="zero-values"><span class="header-section-number">3.2.3</span> Zero Values</h3>
+<p>In the below <a href="#tbl-zero-summary" class="quarto-xref">Table 3</a> you can see, that we analyze the data but didn’t find any zero values, so the quality of data of that aspect if perfect.</p>
+<div class="cell">
+<div id="tbl-zero-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-zero-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 3: Zero values in numeric attributes (2023–2025).
+</figcaption>
+<div aria-describedby="tbl-zero-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Year</th>
+<th style="text-align: left;">Column</th>
+<th style="text-align: right;">Zero_Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.longitude</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">samplingPoint.latitude</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">determinand.notation</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.longitude</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">samplingPoint.latitude</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">determinand.notation</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.longitude</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">samplingPoint.latitude</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">determinand.notation</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="duplicate-records" class="level3" data-number="3.2.4">
+<h3 data-number="3.2.4" class="anchored" data-anchor-id="duplicate-records"><span class="header-section-number">3.2.4</span> Duplicate Records</h3>
+<p>In the below <a href="#tbl-duplicate-summary" class="quarto-xref">Table 4</a> there is a summary of the duplicates, where it confirm that there is no duplicates in the data.</p>
+<div class="cell">
+<div id="tbl-duplicate-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-duplicate-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 4: Duplicate record analysis for 2023–2025.
+</figcaption>
+<div aria-describedby="tbl-duplicate-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 16%">
+<col style="width: 25%">
+<col style="width: 19%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Year</th>
+<th style="text-align: right;">Total_Rows</th>
+<th style="text-align: right;">Exact_Duplicates</th>
+<th style="text-align: right;">Repeated_IDs</th>
+<th style="text-align: right;">Duplicate_Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: right;">130389</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: right;">117977</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: right;">141906</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="ph-measurement-validity" class="level3" data-number="3.2.5">
+<h3 data-number="3.2.5" class="anchored" data-anchor-id="ph-measurement-validity"><span class="header-section-number">3.2.5</span> pH Measurement Validity</h3>
+<p>In this we can also validate the pH values like any of the value’s is less or greater then 14 which is not valid values, so that’s why validate it and we didn’t find any invalid data in it, below <a href="#tbl-ph-validility" class="quarto-xref">Table 5</a> is the complete summary of validility</p>
+<div class="cell">
+<div id="tbl-ph-validility" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ph-validility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 5: pH result classifications across 2023–2025.
+</figcaption>
+<div aria-describedby="tbl-ph-validility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Year</th>
+<th style="text-align: left;">Result_Type</th>
+<th style="text-align: left;">pH_Validity</th>
+<th style="text-align: right;">Observations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2023</td>
+<td style="text-align: left;">Exact numeric</td>
+<td style="text-align: left;">Within conventional range</td>
+<td style="text-align: right;">4034</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024</td>
+<td style="text-align: left;">Exact numeric</td>
+<td style="text-align: left;">Within conventional range</td>
+<td style="text-align: right;">3697</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">Exact numeric</td>
+<td style="text-align: left;">Within conventional range</td>
+<td style="text-align: right;">4138</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section id="limitation-in-the-data" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="limitation-in-the-data"><span class="header-section-number">3.3</span> Limitation in the Data</h2>
+<p>The data is only used to analyze, Is the water quality effected over time at that specific time or not, but through data we cannot analyze or get conclusion why the water is effected or not effected. The second limitation is that it is sample data and collected from each and every sub-location, may we miss some of the effective region’s which contribute effectivily to our research or conclusion.</p>
+</section>
+</section>
+<section id="data-processing" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Data Processing</h1>
+<p>In the data processing we have to filter the data which we needed for our analysis that stakeholder can easily identify what’s going on and get direct conclusion from it and also prevent us from hand-overing a false analysis, if we have any null, missing or zero values. The following step’s have done for preprocessing or cleaning the data:</p>
+<section id="filtered-data-of-sub-area" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="filtered-data-of-sub-area"><span class="header-section-number">4.1</span> Filtered Data of Sub-Area</h2>
+<p>We filtered the data by subarea first because we avoid the filtering the data by area and region because there having no same name regions or area’s in the dataset. We filtered because we don’t need to analyze the the other location, because stakeholder need this specific location, and this will also save our time and extra computation as well. Below are the result’s of filtering the data according to the sub-area:</p>
+<div class="cell">
+<div id="tbl-filtered-subarea" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-filtered-subarea-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 6: Geographic filtering summary (2023–2025).
+</figcaption>
+<div aria-describedby="tbl-filtered-subarea-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 38%">
+<col style="width: 26%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Unfiltered_data_total_rows</th>
+<th style="text-align: right;">Filtered_data_rows</th>
+<th style="text-align: right;">Retained_Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2023</td>
+<td style="text-align: right;">130389</td>
+<td style="text-align: right;">4920</td>
+<td style="text-align: right;">3.77</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2024</td>
+<td style="text-align: right;">117977</td>
+<td style="text-align: right;">3899</td>
+<td style="text-align: right;">3.30</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2025</td>
+<td style="text-align: right;">141906</td>
+<td style="text-align: right;">12480</td>
+<td style="text-align: right;">8.79</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>As shown in the <a href="#tbl-filtered-subarea" class="quarto-xref">Table 6</a> that, when we filtered how many row’s remained and also their is a percentage along side as you can see in the table.</p>
+</section>
+<section id="filtering-data-of-ph" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="filtering-data-of-ph"><span class="header-section-number">4.2</span> Filtering data of pH</h2>
+<p>Now in this we filtered the data to get the pH level data of that specific sub-area, following below are the summary of the filtered data:</p>
+<div class="cell">
+<div id="tbl-filtered-ph" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-filtered-ph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 7: Number of pH observations retained after filtering.
+</figcaption>
+<div aria-describedby="tbl-filtered-ph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 38%">
+<col style="width: 26%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Unfiltered_data_total_rows</th>
+<th style="text-align: right;">Filtered_data_rows</th>
+<th style="text-align: right;">Retained_Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2023</td>
+<td style="text-align: right;">4920</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">1.16</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2024</td>
+<td style="text-align: right;">3899</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">1.23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2025</td>
+<td style="text-align: right;">12480</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">1.19</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>In the <a href="#tbl-filtered-ph" class="quarto-xref">Table 7</a> show’s that when we filtered according to the pH level of water so how much data is being remained and there is an percentage also mentioned in table alongside.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ph-filtering" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ph-filtering-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img role="img" src="data:image/png;base64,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XaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onFig8TDbvkSYSaq9hEFdqJxYoPEw275EmEmqvYRBXaicWKDxMNu+RJhJqr2EQV2onGQS6HfG0FF7CcPFo81joT7wFmg85DqXBTNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0HmbblwgzSbWXMKgLlRMLNB5m25cIM0m1lzCoC5UTCzQeZtuXCDNJtZcwqAuVEws0Hmbblwgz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" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ph-filtering-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 1: Comparison of groundwater observations and selected pH observations.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>In the above <a href="#fig-ph-filtering" class="quarto-xref">Figure 1</a> you can see that how much desirable data we obtained by filtering which is required for our research.</p>
+</section>
+<section id="feature-selection" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="feature-selection"><span class="header-section-number">4.3</span> Feature Selection</h2>
+<p>We removed the irrelevant feature’s which didn’t having any relation with our result’s or not useful for our analysis.</p>
+<div class="cell">
+<div id="tbl-feature-selection" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-feature-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 8: Features retained and removed during preprocessing.
+</figcaption>
+<div aria-describedby="tbl-feature-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;">Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">id</td>
+<td style="text-align: left;">Removed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">samplingPoint.notation</td>
+<td style="text-align: left;">Retained</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">samplingPoint.prefLabel</td>
+<td style="text-align: left;">Retained</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">samplingPoint.longitude</td>
+<td style="text-align: left;">Removed</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">samplingPoint.latitude</td>
+<td style="text-align: left;">Removed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">samplingPoint.region</td>
+<td style="text-align: left;">Retained</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">samplingPoint.area</td>
+<td style="text-align: left;">Retained</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">samplingPoint.subArea</td>
+<td style="text-align: left;">Retained</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">samplingPoint.samplingPointStatus</td>
+<td style="text-align: left;">Removed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">samplingPoint.samplingPointType</td>
+<td style="text-align: left;">Retained</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">phenomenonTime</td>
+<td style="text-align: left;">Removed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">samplingPurpose</td>
+<td style="text-align: left;">Retained</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sampleMaterialType</td>
+<td style="text-align: left;">Retained</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">determinand.notation</td>
+<td style="text-align: left;">Removed</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">determinand.prefLabel</td>
+<td style="text-align: left;">Retained</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">result</td>
+<td style="text-align: left;">Removed</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">unit</td>
+<td style="text-align: left;">Removed</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="feature-engineering-of-temporal-variable" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="feature-engineering-of-temporal-variable"><span class="header-section-number">4.4</span> Feature engineering of Temporal Variable</h2>
+<p>As per the requirement of the client we have now to do the feature engineering of the <strong>phenomenonTime</strong> variable of the dataset, and will create a new feature name <strong>Year</strong>.</p>
+<div class="cell">
+<div id="tbl-year-summary" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-year-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 9: Year distribution after feature engineering.
+</figcaption>
+<div aria-describedby="tbl-year-summary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Total_Observations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2023</td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2024</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2025</td>
+<td style="text-align: right;">148</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="why-we-take-these-steps-of-pre-processing" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="why-we-take-these-steps-of-pre-processing"><span class="header-section-number">4.5</span> Why we take these steps of pre-processing?</h2>
+<p>The steps which are taken, which are mentioned is been taken according to the stakeholder requirements, following are the reasons:</p>
+<ul>
+<li><p>To gather the desirable data, where stakeholder is interest and they needed.</p></li>
+<li><p>To check the quality of data that, Is there any missing value’s, null values or any other issue so we have to fix it, becuase it can effectivily effect the result’s or outcome of the data analysis and research and most important may we get wrong conclusion from the data.</p></li>
+<li><p>The stakeholder is interested in the pH level, whereas we also check the values of the pH level that it is between 0 and 14.</p></li>
+<li><p>We feature engineered the variable <strong>phenomenonTime</strong>, because stakeholder want to analyze it according to the year.</p></li>
+<li><p>We filtered data, because to make the analysis simple and provide the simple solution and also to remove the irrelevant data from the analysis which may lead our stakeholder toward confusion. Second reason is o save the time and prevent us from been processing the extra data, which maybe costly as well.</p></li>
+</ul>
+</section>
+<section id="how-do-preprocessing-steps-effect-the-analysis" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="how-do-preprocessing-steps-effect-the-analysis"><span class="header-section-number">4.6</span> How do preprocessing steps effect the analysis?</h2>
+<p>The preprocessing steps are very effective because it can prevent us from being generating a false or wrong analysis and conclusion like we didn’t check the zero, null values or validity so the whole analysis will be not correct and will effectivily effect our visualizations and statistical summaries. The other reason is to be stick to the point, which can also prevent stakeholder from confusion, save time and cost effective as well.</p>
+</section>
+<section id="assumptions-about-the-data-in-your-processing-steps-and-what-are-they-and-how-do-they-affect-your-analysis" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="assumptions-about-the-data-in-your-processing-steps-and-what-are-they-and-how-do-they-affect-your-analysis"><span class="header-section-number">4.7</span> Assumptions about the data in your processing steps and what are they and how do they affect your analysis?</h2>
+<p>Through the pre-processing we concluded that the data quality is good we didn’t find any issue such as null, zero or missing values. In the pH level we validate it so it was perfectly fine between the 0 to 14 range.</p>
+<p>If there were any missing values, null or zero values, so we take a step according to the research and data like in some scenrio we may fill data using mean, median or mode or we may remove it. If the pH level having some issue’s like above or below the range so again it depend’s on requirement’s and scenrio, either we have to drop or search same data some where else and fill it or to use some techniques to fill it on synthetic way.</p>
+</section>
 </section>
 <section id="modelling-and-analysis" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Modelling and analysis</h1>
+<p>For the modeling and analysis, We have to do the following methods:</p>
+<section id="annual-descriptive-statistics" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="annual-descriptive-statistics"><span class="header-section-number">5.1</span> Annual Descriptive statistics:</h2>
+<p>In the annual descriptive statistics we will summarise and will get insight’s from the median pH, mean of the pH, standard deviation of pH and max and min value of pH.</p>
+<p>It is related to our research question because it will give us insight’s about that, **How does pH differ between 2023, 2024 and 2025?</p>
+</section>
+<section id="boxplots" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="boxplots"><span class="header-section-number">5.2</span> Boxplot’s</h2>
+<p>We will use the box plot to compare the pH distribution visually and get some useful insight’s easily. It will help us to addressed the research question that <strong>Did the central pH or it’s spread change or not?</strong></p>
+</section>
+<section id="bar-chart" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="bar-chart"><span class="header-section-number">5.3</span> Bar-Chart</h2>
+<p>In this we will using the frequency, that how much the pH_level decreased, increased or in-between the range. It will help us to contribute to the research question and conclusion, that Is the water quality become worse over-time or it improved.</p>
+</section>
+<section id="matched-monitoring-site-comparism" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="matched-monitoring-site-comparism"><span class="header-section-number">5.4</span> Matched monitoring site comparism</h2>
+<p>In this we have to matched the monitoring site’s in the three dataset, which can help us to identify that in how many location’s did median pH increased, decreased, or remained approximately equal.</p>
+</section>
+<section id="groundwater-ph-reference-interval" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="groundwater-ph-reference-interval"><span class="header-section-number">5.5</span> Groundwater pH Reference Interval</h2>
+<p>In this we will get the range of good quality water and bad and will compare. It can be addressed our research question strong to tell the stakeholder, Is the water quality of pH level is effected or not with respect to time.</p>
+</section>
 </section>
 <section id="evaluation" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Evaluation</h1>
+<p>In this phase, we evaluate the results of our analysis and discuss how well they answer the stakeholder’s research question.</p>
+<section id="annual-descriptive-statistics-1" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="annual-descriptive-statistics-1"><span class="header-section-number">6.1</span> Annual Descriptive Statistics</h2>
+<p>We calculated the mean, median, standard deviation, minimum and maximum pH values to compare groundwater pH between 2023 and 2025.</p>
+<div class="cell">
+<div id="tbl-annual-ph" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-annual-ph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 10: Annual groundwater pH descriptive statistics (2023–2025).
+</figcaption>
+<div aria-describedby="tbl-annual-ph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 18%">
+<col style="width: 20%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 18%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Total_Observations</th>
+<th style="text-align: right;">Monitoring_Locations</th>
+<th style="text-align: right;">Mean_pH</th>
+<th style="text-align: right;">Median_pH</th>
+<th style="text-align: right;">Standard_Deviation</th>
+<th style="text-align: right;">Minimum_pH</th>
+<th style="text-align: right;">Maximum_pH</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2023</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">7.43</td>
+<td style="text-align: right;">7.34</td>
+<td style="text-align: right;">0.73</td>
+<td style="text-align: right;">5.4</td>
+<td style="text-align: right;">9.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2024</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">7.46</td>
+<td style="text-align: right;">7.40</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">5.3</td>
+<td style="text-align: right;">8.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2025</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">7.39</td>
+<td style="text-align: right;">7.40</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">5.3</td>
+<td style="text-align: right;">9.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>As we can see in the <a href="#tbl-annual-ph" class="quarto-xref">Table 10</a>, that from the 2023 to 2024 the pH-level on of the water was slightly increased, after on in the 2025 the pH level of the water is being decreased as compare to the 2024 year. However, the standard deviation of the three year’s also highlight us that in the 2023 the pH level of the that sub-area was very different from each other, but however, in the 2024 and 2025 the pH level of the water is approximately same but more difference from 2023 of both year’s, which show’s us that the water pH level in the 2023, of some area’s was fine but after time it is effecting. However, mean and median just tell us that most of the pH level of that sub-area is near to 7.</p>
+</section>
+<section id="annual-ph-distribution" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="annual-ph-distribution"><span class="header-section-number">6.2</span> Annual pH Distribution</h2>
+<p>A boxplot was used to compare the distribution and variation of groundwater pH between 2023, 2024 and 2025.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-annual-ph" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-annual-ph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img role="img" src="data:image/png;base64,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" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-annual-ph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 2: Distribution of groundwater pH from 2023 to 2025.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The <a href="#fig-annual-ph" class="quarto-xref">Figure 2</a> shows that groundwater pH remained stable means not too much effected between 2023 and 2025. Whereas, the median is slightly increased from 7.34 in 2023 to 7.40 in 2024 and remain same in the 2025. The main point is that graph show’s us a greater variation in the 2023 compared with 2024, where some high and low pH values were been observed across all three year’s.</p>
+</section>
+<section id="matched-monitoring-location-comparison" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="matched-monitoring-location-comparison"><span class="header-section-number">6.3</span> Matched Monitoring Location Comparison</h2>
+<p>We compared the annual median pH at monitoring locations observed in consecutive years.</p>
+<p>The comparisons were performed between 2023–2024 and 2024–2025.</p>
+<p>A positive difference was classified as an increase, a negative difference as a decrease, and a zero difference as unchanged.</p>
+<div class="cell">
+<div id="tbl-ph-change" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ph-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 11: Year-to-year comparison of groundwater pH at matched monitoring locations.
+</figcaption>
+<div aria-describedby="tbl-ph-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Comparison</th>
+<th style="text-align: right;">Matched_Locations</th>
+<th style="text-align: right;">Increased</th>
+<th style="text-align: right;">Decreased</th>
+<th style="text-align: right;">Unchanged</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2023 to 2024</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2024 to 2025</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section id="visualization-of-ph-changes" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="visualization-of-ph-changes"><span class="header-section-number">6.4</span> Visualization of pH Changes</h2>
+<p>A bar chart was used to show the number of monitoring locations where the median pH increased, decreased or remained unchanged between consecutive years.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-ph-change" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ph-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img role="img" src="data:image/png;base64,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" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ph-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure 3: Changes in median groundwater pH at matched monitoring locations.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The <a href="#fig-ph-change" class="quarto-xref">Figure 3</a> shows the changes in the median of the pH at the monitering location. However, between the 2023 and 2024, pH increased at 18 locations, and decrease in 12 locations and not changed in the 3 locations. While, 2024 to 2025, pH increase in the 17 locations, and decrease at 22 location’s and the unchanged is same to 2023 to 2024 which is 3. So increased in the first period and then decreased in the second period.</p>
+</section>
+<section id="groundwater-ph-reference-interval-1" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="groundwater-ph-reference-interval-1"><span class="header-section-number">6.5</span> Groundwater pH Reference Interval</h2>
+<p>A reference interval of 6.5–8.5 was selected to explore how recorded groundwater pH varied across monitoring locations.</p>
+<p>The number and percentage of locations within this interval were compared between 2023 and 2025.</p>
+<div class="cell">
+<div id="tbl-ph-range" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ph-range-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 12: Monitoring locations classified by annual median pH using a selected reference interval.
+</figcaption>
+<div aria-describedby="tbl-ph-range-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 20%">
+<col style="width: 12%">
+<col style="width: 23%">
+<col style="width: 12%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Year</th>
+<th style="text-align: right;">Total_Locations</th>
+<th style="text-align: right;">Below_6_5</th>
+<th style="text-align: right;">Within_6_5_to_8_5</th>
+<th style="text-align: right;">Above_8_5</th>
+<th style="text-align: right;">Within_Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2023</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">84.21</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2024</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">92.86</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2025</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">96.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>As shown in the <a href="#tbl-ph-range" class="quarto-xref">Table 12</a> show’s that the water quality with respect to pH level is been improved from 2023 to 2025. Where we can see that approximately the 84.2% were within the good pH-range of water, and 2025 this is approximately 96%, which show’s that water quality with respect to pH-level is been improved.</p>
+</section>
+<section id="evaluation-of-the-research-question" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="evaluation-of-the-research-question"><span class="header-section-number">6.6</span> Evaluation of the Research Question</h2>
+<section id="what-do-the-results-say-about-the-research-question" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="what-do-the-results-say-about-the-research-question"><span class="header-section-number">6.6.1</span> What do the results say about the research question?</h3>
+<p>The result’s show that the groundwater pH level of water is relatively been stable between 2023 to 2025. However, the median is increased but not too much slight from 7.34 to 7.40, but this show’s that mean and median is within the range good pH-level range which is 6.5 to 8.5. So the result’s say’s that water quality with respect to pH-level from 2023 to 2025 is been improved, where in the 2023 84.2% was in the good range, in 2024 92.9% and in 2025 it is 96% (note: percentage is calculated with respect to each year observation’s).</p>
+</section>
+<section id="were-the-success-criteria-achieved" class="level3" data-number="6.6.2">
+<h3 data-number="6.6.2" class="anchored" data-anchor-id="were-the-success-criteria-achieved"><span class="header-section-number">6.6.2</span> Were the success criteria achieved?</h3>
+<p>The success criteria of the project is been achieved by clearing presenting the statistical summaries and visualization, which show’s that how the groundwater in that specific sub-area varied between 2023 to 2025. Whereas, the results show’s that water quality wiith respect to pH-level is been improved as compare to 2023 in 2025.</p>
+</section>
+<section id="how-reliable-are-the-results-and-what-are-the-limitations" class="level3" data-number="6.6.3">
+<h3 data-number="6.6.3" class="anchored" data-anchor-id="how-reliable-are-the-results-and-what-are-the-limitations"><span class="header-section-number">6.6.3</span> How reliable are the results and what are the limitations?</h3>
+<p>This study only cover’s the three year’s data, which may not enough to clearly highlight or strongly support our conclusion. Second limitation is that only pH level of water doesn’t determine that water quality is been improved.</p>
+</section>
+<section id="how-could-the-analysis-be-improved-in-the-future" class="level3" data-number="6.6.4">
+<h3 data-number="6.6.4" class="anchored" data-anchor-id="how-could-the-analysis-be-improved-in-the-future"><span class="header-section-number">6.6.4</span> How could the analysis be improved in the future?</h3>
+<p>The future work will be that to work on more temporal data and more samples. Also having the record or data of that specific area urbanization and industrialisation, land use and other eco- friendly thing that we can easily conclude if it effect or not so why.</p>
+</section>
+</section>
 </section>
 <section id="deployment-and-communication" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> Deployment and communication</h1>
+<section id="the-implication-of-the-results-for-the-stakeholder" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="the-implication-of-the-results-for-the-stakeholder"><span class="header-section-number">7.1</span> The implication of the result’s for the stakeholder</h2>
+<p>The result’s show’s that the pH-level is relatively stabled and water quality in that specific subarea was been improved. The stakeholder ned for further finding’s to collect more samples, and some other data of the sub-area like the industialization, land use, urbanization and other aspects.</p>
+</section>
+<section id="how-can-the-results-be-communicated-to-a-non-technical-audience" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="how-can-the-results-be-communicated-to-a-non-technical-audience"><span class="header-section-number">7.2</span> How can the results be communicated to a non-technical audience?</h2>
+<p>The result’s can be communicated through the statistical table’s and visualization’s such as bar-plot and box-plot as well, whereas, all are been well explained.</p>
+</section>
+<section id="overall-story-of-the-analysis" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="overall-story-of-the-analysis"><span class="header-section-number">7.3</span> Overall story of the analysis</h2>
+<p>We analyzed the three year data, accoordingly to the specific sub-area and pH-level as per the requirement of the stakeholder performed cleaning, validation and use of statistical summarise and visualizations to know the change in the pH-level over time accross the monitoring location’s.</p>
+<p>Whereas the analysis is relatively found thhe small change in the level of pH. But somehow we conclude that pH-level is been improved of the water.</p>
+</section>
 </section>
 
 </main>

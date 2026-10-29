@@ -54,51 +54,25 @@ This dataset's are sourced from [water_quality_data](https://environment.data.go
 
 The three datasets have the same column names and order, whereas each having 17 variables or attributes, however following are the variable's we have in the dataset:
 
-```{r}
-#| label: tbl-dataset-attributes
-#| tbl-cap: "Attributes shared by the three datasets."
-#| echo: false
+### Dataset Variables Description
 
-stopifnot(
-  identical(names(raw_data_23), names(raw_data_24)),
-  identical(names(raw_data_23), names(raw_data_25))
-)
-
-dataset_attributes <- tibble::tibble(
-  Attribute = names(raw_data_23)
-)
-
-knitr::kable(dataset_attributes)
-```
-
-Let's discuss the each variable now one by one:
-
-### id:
-
-This variable tell us about that, that having a unique ID assigned to each data in the dataset, where you can access specific data from by just pasting that link in the browser.
-
-### samplingPoint.notation:
-
-This is the vatiable in the dataset which tell us about notation that where the sampling data is being collected. So against each there is nototation code, just to track which location this is.
-
-### samplingPoint.prefLabel:
-
-
-
-### samplingPoint.longitude
-### samplingPoint.latitude
-### samplingPoint.region
-### samplingPoint.area
-### samplingPoint.subArea
-### samplingPoint.samplingPointStatus
-### samplingPoint.samplingPointType
-### phenomenonTime
-### samplingPurpose
-### sampleMaterialType
-### determinand.notation
-### determinand.prefLabel
-### result
-### unit
+- **id:** This is a unique ID for each observation, which also provide a link to access its record online.
+- **samplingPoint.notation:** A unique code assigned to each monitoring location, helping us identify where samples were collected.
+- **samplingPoint.prefLabel:** The name or description of the monitoring location.
+- **samplingPoint.longitude:** Shows the longitude coordinate of the sampling location.
+- **samplingPoint.latitude:** Shows the latitude coordinate of the sampling location.
+- **samplingPoint.region:** Tells us which region the monitoring location belongs to.
+- **samplingPoint.area:** Shows the specific area where the sample was collected.
+- **samplingPoint.subArea:** Identifies the sub-area of the monitoring location, which help us filter our required groundwater data.
+- **samplingPoint.samplingPointStatus:** Shows the recorded status of the monitoring point.
+- **samplingPoint.samplingPointType:** Tells us what type of monitoring point it is.
+- **phenomenonTime:** Contains the date and time when the water sample was collected.
+- **samplingPurpose:** Explains the purpose of collecting that specific water sample.
+- **sampleMaterialType:** Shows the type of material being sampled, such as groundwater or surface water.
+- **determinand.notation:** A unique code for the measured parameter, such as 61 for pH.
+- **determinand.prefLabel:** Tells us the name of the measured parameter, like pH.
+- **result:** Contains the actual measurement result, which may be a numeric value or a qualified result.
+- **unit:** Shows the measurement unit of the result, where applicable. For example, pH itself is unitless.
 
 ## Data Quality Issues
 
@@ -529,48 +503,40 @@ were compared between 2023 and 2025.
 
 knitr::kable(ph_range_summary)
 ```
+As shown in the @tbl-ph-range show's that the water quality with respect to pH level is been improved from 2023 to 2025. Where we can see that approximately the 84.2% were within the good pH-range of water, and 2025 this is approximately 96%, which show's that water quality with respect to pH-level is been improved.
 
 ## Evaluation of the Research Question
 
 ### What do the results say about the research question?
 
-The result's show that the groundwater pH level of water is relatively been stable between 2023 to 2025. However, the median is increased but not too much slight from 7.34 to 7.40.
+The result's show that the groundwater pH level of water is relatively been stable between 2023 to 2025. However, the median is increased but not too much slight from 7.34 to 7.40, but this show's that mean and median is within the range good pH-level range which is 6.5 to 8.5. So the result's say's that water quality with respect to pH-level from 2023 to 2025 is been improved, where in the 2023 84.2% was in the good range, in 2024 92.9% and in 2025 it is 96% (note: percentage is calculated with respect to each year observation's).
 
 
 
 ### Were the success criteria achieved?
 
-The main descriptive objectives were achieved by preparing relevant
-groundwater pH data, producing statistical summaries and creating
-visualizations of annual and monitoring-location changes.
-
-However, pH measurements alone are not sufficient to determine
-whether overall groundwater quality became better or worse.
+The success criteria of the project is been achieved by clearing presenting the statistical summaries and visualization, which show's that how the groundwater in that specific sub-area varied between 2023 to 2025. Whereas, the results show's that water quality wiith respect to pH-level is been improved as compare to 2023 in 2025.
 
 ### How reliable are the results and what are the limitations?
 
-The analysis uses numerical pH measurements and compares matching
-monitoring locations, which helps make the comparisons more reliable.
-
-However, the analysis has some limitations:
-
-- Only three years of data were analysed.
-- The number of observations and monitoring locations differed between years.
-- Sampling frequency and seasonal coverage may not be consistent.
-- Small differences in median pH may reflect natural or measurement variation.
-- pH alone cannot explain the causes of water-quality changes.
+This study only cover's the three year's data, which may not enough to clearly highlight or strongly support our conclusion. Second limitation is that only pH level of water doesn't determine that water quality is been improved.
 
 ### How could the analysis be improved in the future?
 
-Future research could include more years of observations and
-compare monitoring locations with consistent sampling records.
-
-Seasonal analysis and additional environmental variables, such
-as temperature, rainfall and other water-quality measurements,
-could also help explain the observed changes.
-
-Appropriate statistical testing could be used to investigate
-whether the differences are statistically significant.
-
+The future work will be that to work on more temporal data and more samples. Also having the record or data of that specific area urbanization and industrialisation, land use and other eco- friendly thing that we can easily conclude if it effect or not so why.
 
 # Deployment and communication
+
+## The implication of the result's for the stakeholder
+
+The result's show's that the pH-level is relatively stabled and water quality in that specific subarea was been improved. The stakeholder ned for further finding's to collect more samples, and some other data of the sub-area like the industialization, land use, urbanization and other aspects.
+
+## How can the results be communicated to a non-technical audience?
+
+The result's can be communicated through the statistical table's and visualization's such as bar-plot and box-plot as well, whereas, all are been well explained. 
+
+## Overall story of the analysis
+
+We analyzed the three year data, accoordingly to the specific sub-area and pH-level as per the requirement of the stakeholder performed cleaning, validation and use of statistical summarise and visualizations to know the change in the pH-level over time accross the monitoring location's.
+
+Whereas the analysis is relatively found thhe small change in the level of pH. But somehow we conclude that pH-level is been improved of the water.
