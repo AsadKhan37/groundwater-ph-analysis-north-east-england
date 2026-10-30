@@ -68,7 +68,7 @@ The three datasets have the same column names and order, whereas each having 17 
 - **samplingPoint.samplingPointType:** Tells us what type of monitoring point it is.
 - **phenomenonTime:** Contains the date and time when the water sample was collected.
 - **samplingPurpose:** Explains the purpose of collecting that specific water sample.
-- **sampleMaterialType:** Shows the type of material being sampled, such as groundwater or surface water.
+- **sampleMaterialType:** Shows the type of material being sampled, such as groundwater or surface water and other.
 - **determinand.notation:** A unique code for the measured parameter, such as 61 for pH.
 - **determinand.prefLabel:** Tells us the name of the measured parameter, like pH.
 - **result:** Contains the actual measurement result, which may be a numeric value or a qualified result.
@@ -86,12 +86,12 @@ We analyze our data to check the quality of the data, whereas as we investigated
 
 ### Missing Values
 
-We processed the data, we conclude there is no missing values, however below @tbl-missing-summary is the summary of the missing values.
+We processed the data, we conclude there is no missing values, however below @tbl-missing-summary is the summary of the missing values. where is showing there is no missing values in three dataset's.
 
 ```{r}
 #| label: tbl-missing-summary
 #| tbl-cap: "Missing values across the three datasets (2023–2025)."
-#| include: false
+#| include: False
 
 missing_summary <- bind_rows(
   "2023" = summarise_missing_values(raw_data_23),
@@ -132,7 +132,7 @@ knitr::kable(dataset_attributes)
 
 ### Empty Values
 
-In the data we didn't find any empty values, below @tbl-empty-summary highlight's the complete summary.
+In the data we didn't find any empty values, below @tbl-empty-summary highlight's the complete summary. which show's that there is no empty values in the three dataset.
 
 ```{r}
 #| label: tbl-empty-summary
@@ -189,7 +189,8 @@ knitr::kable(duplicate_summary)
 
 ### pH Measurement Validity
 
-In this we can also validate the pH values like any of the value's is less or greater then 14 which is not valid values, so that's why validate it and we didn't find any invalid data in it, below @tbl-ph-validility is the complete summary of validility
+In this we can also validate the pH values like any of the value's is less or greater then 14 which is not valid values, so that's why validate it and we didn't find any invalid data in it, below @tbl-ph-validility is the complete summary of validity, which show's that there is no issue in the pH validity it is good having no value which greater then 14 or less then 0.
+
 ```{r}
 #| label: tbl-ph-validility
 #| tbl-cap: "pH result classifications across 2023–2025."
@@ -370,21 +371,52 @@ In the annual descriptive statistics we will summarise and will get insight's fr
 
 It is related to our research question because it will give us insight's about that, **How does pH differ between 2023, 2024 and 2025?
 
+The following are used to answer us:
+
+- Mean is to show the overall average of the pH Value.
+- Median is used because may the mean is sensitive to the outlier so that's and also to know the middle value.
+- Standard deviation is to know about that pH value how much vary each year.
+
+**Limitation** of it, as you can see that there is not equal number's of observation in the three dataset which may effect the observation.
+
+- **Used all three that only using mean may could hides the difference of distribution.**
+
 ## Boxplot's 
 
 We will use the box plot to compare the pH distribution visually and get some useful insight's easily. It will help us to addressed the research question that **Did the central pH or it's spread change or not?** 
+
+- I choosed the box plot because it show's us the median. spread and if there any unusual pH measurements together, so the question is that why you again choosed that plot because already get these result's through the descriptive statistic but it can show us visually, so may stakeholder may interest in the graph's.
+- It show's also that how indivdual measurements vary around the centre.
+- It will also allow stakeholder to easily compare the three year's data.
+
+**Limitation** of it, that it will not show how the pH level changed at the same monitoring location if exist.
 
 ## Bar-Chart
 
 In this we will using the frequency, that how much the pH_level decreased, increased or in-between the range. It will help us to contribute to the research question and conclusion, that Is the water quality become worse over-time or it improved.
 
+- I selected the bar chart because to visualize the the difference between the increase, decrease, and unchanged each year.
+- It also allow the stakeholder to compare the number of the locations in the each category.
+
+**Limitation** is that it may show the number of locations and how much is increased, decreased, or unchange but that how much the actual size of pH is changed.
+
 ## Matched monitoring site comparism
 
 In this we have to matched the monitoring site's in the three dataset, which can help us to identify that in how many location's did median pH increased, decreased, or remained approximately equal.
 
+- May some locations have multiple measurements in one year so we calculated the median per location.
+
+**Limitation** is that we cannot show per-location comparism, and small changes may count as difference but may it not be count difference in the pH-level aspect's.
+
 ## Groundwater pH Reference Interval
 
 In this we will get the range of good quality water and bad and will compare. It can be addressed our research question strong to tell the stakeholder, Is the water quality of pH level is effected or not with respect to time.
+
+- That stakeholder can easily conclude that either effect or not.
+- I selected 6.5 to 8.5 interval to provide way to compare the pH measurement's.
+- I also then calculate the percentage to make the difference easier.
+
+**Limitation** is that it doesn't tell us that if that interval is so the ground water quality is good because there is also other aspect's as well which we need to see of water to strongly conclude the conclusion of water quality.
 
 # Evaluation
 

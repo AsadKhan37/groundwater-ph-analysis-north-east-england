@@ -16,7 +16,6 @@ data_25 = read.csv(file_path_25)
 # declared function
 # learned from source: https://cran.r-project.org/doc/manuals/r-release/R-intro.pdf 
 # page 47, having example how to declare function in R
-
 summarise_missing_values <- function(data) {
   
   results <- data.frame(
@@ -25,16 +24,19 @@ summarise_missing_values <- function(data) {
     Missing_Percentage = numeric()
   )
   
+  # loop for checking each column in the data
   for (col in names(data)) {
     
     count_missing_values <- sum(is.na(data[[col]]))
     
+    #condition for calculating percentage if greater
     missing_values_percentage <- if (nrow(data) > 0) {
       (count_missing_values / nrow(data)) * 100
-    } else {
+    } 
+    else {
       NA_real_
     }
-    
+    # making a summary table
     results <- rbind(
       results,
       data.frame(
@@ -87,153 +89,122 @@ summarise_empty_values <- function(data) {
   return(results)
 }
 
+# check the the pH column data
 check_ph_validity <- function(data) {
-  
-  # Remove extra spaces from the original results
+
+  # remove extra spaces from the result values
   raw_result <- trimws(as.character(data$result))
-  
-  # Remove < or > so we can extract the numeric value
-  number_part <- sub(
-    "^[<>][[:space:]]*",
-    "",
-    raw_result
-  )
-  
-  # Define a pattern to check whether a value is a valid number
-  number_pattern <- paste0(
-    "^[+-]?([0-9]+\\.?[0-9]*|\\.[0-9]+)",
-    "([eE][+-]?[0-9]+)?$"
-  )
-  
-  # Check if the result contains a number and whether it is an exact value
-  is_number <- grepl(number_pattern, number_part)
-  is_exact <- grepl(number_pattern, raw_result)
-  
-  # Check whether the result is less than, greater than or an exact value
+
+  # remove < or > signs so I can convert the values into numbers
+  number_part <- trimws(sub("^[<>]", "", raw_result))
+  numeric_value <- suppressWarnings(as.numeric(number_part))
+
+  # check which values are valid numbers
+  is_number <- !is.na(numeric_value) & is.finite(numeric_value)
+  numeric_value[!is_number] <- NA_real_
+
+  # check whether the result has <, > or is an exact number
   operator <- case_when(
-    grepl("^<", raw_result) & is_number ~ "<",
-    grepl("^>", raw_result) & is_number ~ ">",
-    is_exact ~ "=",
+    startsWith(raw_result, "<") & is_number ~ "<",
+    startsWith(raw_result, ">") & is_number ~ ">",
+    is_number ~ "=",
     TRUE ~ NA_character_
   )
-  
-  # Convert the numeric part into a number
-  # Invalid values will be stored as NA
-  numeric_result <- suppressWarnings(
-    as.numeric(
-      ifelse(is_number, number_part, NA_character_)
-    )
-  )
-  
-  # Add new columns to store the original result and its classification
+
+  # add new columns to check and classify the results
   results <- data |>
     mutate(
       Result_Original = as.character(result),
-      
       Result_Operator = operator,
-      
-      Numeric_Value = numeric_result,
-      
-      # Identify what type of result was recorded
+      Numeric_Value = numeric_value,
+
+      # I group the results based on their recorded values
       Result_Type = case_when(
         is.na(raw_result) | raw_result == "" ~ "Missing",
-        
         Result_Operator == "<" ~ "Less than",
-        
         Result_Operator == ">" ~ "Greater than",
-        
         Result_Operator == "=" ~ "Exact numeric",
-        
-        grepl(
-          "^trace([[:space:]]|$)",
-          raw_result,
-          ignore.case = TRUE
-        ) ~ "Trace",
-        
-        grepl(
-          "sample.*(sent|send|submitted).*lab",
-          raw_result,
-          ignore.case = TRUE
-        ) ~ "Lab status",
-        
+
+        grepl("^trace", raw_result, ignore.case = TRUE) ~ "Trace",
+
+        grepl("sample.*(sent|send|submitted).*lab",
+              raw_result, ignore.case = TRUE) ~ "Lab status",
+
         TRUE ~ "Other text"
       ),
-      
-      # Keep only exact numeric values for the pH analysis
-      # Values with < or > are not exact measurements
+
+      # I only use exact numbers because < and > do not give me the actual pH
       pH_Value = if_else(
         Result_Type == "Exact numeric",
         Numeric_Value,
         NA_real_
       ),
-      
-      # Check the pH values against the conventional range of 0 to 14
+
+      # I check the pH values against the usual range of 0 to 14
       pH_Validity = case_when(
-        
-        # Skip records that are not related to pH
-        !as.character(determinand.notation) %in%
-          c("61", "0061") ~ "Not pH",
-        
-        # Check exact values that fall outside the range
+
+        # I skip measurements that are not related to pH
+        !as.character(determinand.notation) %in% c("61", "0061") ~
+          "Not pH",
+
+        # I flag exact pH values that are outside the usual range
         Result_Type == "Exact numeric" &
           (Numeric_Value < 0 | Numeric_Value > 14) ~
           "Outside conventional range",
-        
-        # Exact values between 0 and 14 are within the range
+
+        # I mark exact pH values within the usual range
         Result_Type == "Exact numeric" ~
           "Within conventional range",
-        
-        # Check values recorded as less than or greater than a limit
-        Result_Type == "Less than" &
-          Numeric_Value <= 0 ~
+
+        # I check whether the reported limits are outside the usual range
+        Result_Type == "Less than" & Numeric_Value <= 0 ~
           "Outside conventional range (qualified)",
-        
-        Result_Type == "Greater than" &
-          Numeric_Value >= 14 ~
+
+        Result_Type == "Greater than" & Numeric_Value >= 14 ~
           "Outside conventional range (qualified)",
-        
-        # We cannot confirm the exact pH for these observations
+
+        # I keep these values separate because I do not know their exact pH
         Result_Type %in% c("Less than", "Greater than") ~
           "Qualified - exact pH unknown",
-        
-        # Identify missing values
+
+        # I mark results that have no recorded value
         Result_Type == "Missing" ~ "Missing",
-        
-        # Other values need to be checked before using them
+
+        # I flag any remaining text values for further checking
         TRUE ~ "Non-numeric - review"
       )
     )
-  
-  # Return the dataset with the new columns
+
+  # I return the dataset with the additional columns
   return(results)
 }
 
+# function to check duplicate records
 summarise_duplicates <- function(data) {
   
-  # Count total rows in the dataset
+  # count total rows
   total_rows <- nrow(data)
   
-  # Check exact duplicate rows
+  # check exact duplicate rows
   exact_duplicates <- sum(duplicated(data))
   
-  # Check repeated observation IDs
+  # check repeated IDs
   ids <- trimws(as.character(data$id))
   
-  # Exclude missing and empty IDs
   valid_ids <- !is.na(ids) & ids != ""
   
   repeated_ids <- sum(
     duplicated(ids[valid_ids])
   )
   
-  # Calculate percentage of exact duplicates
+  # calculate duplicate percentage
   duplicate_percentage <- if (total_rows > 0) {
     (exact_duplicates / total_rows) * 100
   } else {
     0
   }
   
-  # Create a summary dataframe
+  # create a summary dataframe
   results <- data.frame(
     Total_Rows = total_rows,
     Exact_Duplicates = exact_duplicates,
