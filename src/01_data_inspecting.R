@@ -90,20 +90,22 @@ summarise_empty_values <- function(data) {
 }
 
 # check the the pH column data
+# Source: https://cran.r-project.org/doc/manuals/r-release/R-intro.pdf
+# I also got error's and difficulty so got some helped from Chatgpt while getting error's only here
 check_ph_validity <- function(data) {
 
-  # remove extra spaces from the result values
+  # I remove extra spaces from the result values
   raw_result <- trimws(as.character(data$result))
 
-  # remove < or > signs so I can convert the values into numbers
+  # I remove < or > signs so I can convert the values into numbers
   number_part <- trimws(sub("^[<>]", "", raw_result))
   numeric_value <- suppressWarnings(as.numeric(number_part))
 
-  # check which values are valid numbers
+  # I check which values are valid numbers
   is_number <- !is.na(numeric_value) & is.finite(numeric_value)
   numeric_value[!is_number] <- NA_real_
 
-  # check whether the result has <, > or is an exact number
+  # I check whether the result has <, > or is an exact number
   operator <- case_when(
     startsWith(raw_result, "<") & is_number ~ "<",
     startsWith(raw_result, ">") & is_number ~ ">",
@@ -111,7 +113,7 @@ check_ph_validity <- function(data) {
     TRUE ~ NA_character_
   )
 
-  # add new columns to check and classify the results
+  # I add new columns to check and classify the results
   results <- data |>
     mutate(
       Result_Original = as.character(result),

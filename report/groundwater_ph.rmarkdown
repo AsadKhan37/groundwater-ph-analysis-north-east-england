@@ -1,0 +1,601 @@
+---
+title: "Groundwater pH in North East England"
+author: "Asad Ullah Khan"
+---
+# Project setup check
+
+In this section we will check that, Is the report can access the project files or not.
+
+```{r}
+#| label: setup
+#| include: false
+
+library(readr)
+library(dplyr)
+library(ggplot2)
+library(tibble)
+library(knitr)
+
+source("src/01_data_inspecting.R")
+source("src/02_data_preparation.R")
+source("src/03_preprocessing_and_feature_engineering.R")
+source("src/04_modeling_analysis.R")
+```
+
+```{r}
+#| label: check-project-paths
+
+file.exists("data/raw_data/WaterQuality23.csv")
+file.exists("data/raw_data/WaterQuality24.csv")
+file.exists("data/raw_data/WaterQuality25.csv")
+```
+
+# Business understanding
+
+My stakeholder is a climate change researcher, and currently want to analyze the water quality in the area **NORTH EAST - NORTHUMBERLAND DURHAM AND TEES** specificily in groundwater of that area and he want to analyze pH level of water. 
+
+The research question of the stakeholder is **"How did water pH level's vary from 2023 to 2025 across monitering locations in the area NORTH EAST - NORTHUMBERLAND DURHAM AND TEES and sub area GroundWater North East Area's in North England?"**
+
+The stakeholder care about it, because he is a researcher and want to know and explore the water quality of that subarea, that is it effected or not. If yes so they might then investigate it further, why it effected and how we can make the pH level normal in water and what is the **relationship of climate change and water pH level.**
+
+According to the stakeholder the success cirteria is the following:
+
+- Present clear summary of relevant data, which is easily understandable.
+- Present clear Visualization of water quality with respect to time of North East( Northumberland, durham and tesside) report.
+- After getting summaries and visualization they have the idea or conclusion that what happen with respect to time to the water quality in that specific area, Is it's pH level become worst over-time or good.
+
+# Data understanding
+
+We are mainly working on three dataset's having the data of water quality across north england regions, so each dataset is the record of each year. As we know that our client is interested in the data from 2023 to 2025, so we will look that dataset. This dataset's having same attributes, following below attributes:
+
+This dataset's are sourced from [water_quality_data](https://environment.data.gov.uk/water-quality). Where, there is data relevent to the water quality of United Kingdom, where we download our three dataset's as well from there.
+
+## Discussion about Dataset Variable's
+
+The three datasets have the same column names and order, whereas each having 17 variables or attributes, however following are the variable's we have in the dataset:
+
+### Dataset Variables Description
+
+- **id:** This is a unique ID for each observation, which also provide a link to access its record online.
+- **samplingPoint.notation:** A unique code assigned to each monitoring location, helping us identify where samples were collected.
+- **samplingPoint.prefLabel:** The name or description of the monitoring location.
+- **samplingPoint.longitude:** Shows the longitude coordinate of the sampling location.
+- **samplingPoint.latitude:** Shows the latitude coordinate of the sampling location.
+- **samplingPoint.region:** Tells us which region the monitoring location belongs to.
+- **samplingPoint.area:** Shows the specific area where the sample was collected.
+- **samplingPoint.subArea:** Identifies the sub-area of the monitoring location, which help us filter our required groundwater data.
+- **samplingPoint.samplingPointStatus:** Shows the recorded status of the monitoring point.
+- **samplingPoint.samplingPointType:** Tells us what type of monitoring point it is.
+- **phenomenonTime:** Contains the date and time when the water sample was collected.
+- **samplingPurpose:** Explains the purpose of collecting that specific water sample.
+- **sampleMaterialType:** Shows the type of material being sampled, such as groundwater or surface water and other.
+- **determinand.notation:** A unique code for the measured parameter, such as 61 for pH.
+- **determinand.prefLabel:** Tells us the name of the measured parameter, like pH.
+- **result:** Contains the actual measurement result, which may be a numeric value or a qualified result.
+- **unit:** Shows the measurement unit of the result, where applicable. For example, pH itself is unitless.
+
+## Data Quality Issues
+
+We analyze our data to check the quality of the data, whereas as we investigated the following things in the data:
+
+- Missing values
+- Empty strings
+- Zero values
+- Duplication
+- Validity
+
+### Missing Values
+
+We processed the data, we conclude there is no missing values, however below @tbl-missing-summary is the summary of the missing values. where is showing there is no missing values in three dataset's.
+
+```{r}
+#| label: tbl-missing-summary
+#| tbl-cap: "Missing values across the three datasets (2023–2025)."
+#| include: False
+
+missing_summary <- bind_rows(
+  "2023" = summarise_missing_values(raw_data_23),
+  "2024" = summarise_missing_values(raw_data_24),
+  "2025" = summarise_missing_values(raw_data_25),
+  .id = "Year"
+)
+
+knitr::kable(missing_summary, digits = 2)
+```
+
+```{r}
+#| label: tbl-dataset-attributes
+#| tbl-cap: "Dataset attributes and missing values across 2023–2025."
+#| echo: false
+
+# checking that all datasets have the same attributes
+stopifnot(
+  identical(names(raw_data_23), names(raw_data_24)),
+  identical(names(raw_data_23), names(raw_data_25))
+)
+
+# combining all three datasets for missing value checking
+all_data <- dplyr::bind_rows(
+  raw_data_23,
+  raw_data_24,
+  raw_data_25
+)
+
+# counting missing values for each attribute
+dataset_attributes <- tibble::tibble(
+  Attribute = names(all_data),
+  Missing_Values = colSums(is.na(all_data))
+)
+
+knitr::kable(dataset_attributes)
+```
+
+### Empty Values
+
+In the data we didn't find any empty values, below @tbl-empty-summary highlight's the complete summary. which show's that there is no empty values in the three dataset.
+
+```{r}
+#| label: tbl-empty-summary
+#| tbl-cap: "Empty Values across the three datasets."
+#| echo: false
+
+empty_summary <- bind_rows(
+  "2023" = summarise_empty_values(raw_data_23),
+  "2024" = summarise_empty_values(raw_data_24),
+  "2025" = summarise_empty_values(raw_data_25),
+  .id = "Year"
+)
+
+knitr::kable(empty_summary)
+```
+
+### Zero Values
+
+In the below @tbl-zero-summary you can see, that we analyze the data but didn't find any zero values, so the quality of data of that aspect if perfect.
+
+```{r}
+#| label: tbl-zero-summary
+#| tbl-cap: "Zero values in numeric attributes (2023–2025)."
+#| echo: false
+
+zero_summary <- bind_rows(
+  "2023" = summarise_zero_values(raw_data_23),
+  "2024" = summarise_zero_values(raw_data_24),
+  "2025" = summarise_zero_values(raw_data_25),
+  .id = "Year"
+)
+
+knitr::kable(zero_summary)
+```
+
+### Duplicate Records
+
+In the below @tbl-duplicate-summary there is a summary of the duplicates, where it confirm that there is no duplicates in the data.
+
+```{r}
+#| label: tbl-duplicate-summary
+#| tbl-cap: "Duplicate record analysis for 2023–2025."
+#| echo: false
+
+duplicate_summary <- bind_rows(
+  "2023" = summarise_duplicates(raw_data_23),
+  "2024" = summarise_duplicates(raw_data_24),
+  "2025" = summarise_duplicates(raw_data_25),
+  .id = "Year"
+)
+
+knitr::kable(duplicate_summary)
+```
+
+### pH Measurement Validity
+
+In this we can also validate the pH values like any of the value's is less or greater then 14 which is not valid values, so that's why validate it and we didn't find any invalid data in it, below @tbl-ph-validility is the complete summary of validity, which show's that there is no issue in the pH validity it is good having no value which greater then 14 or less then 0.
+
+```{r}
+#| label: tbl-ph-validility
+#| tbl-cap: "pH result classifications across 2023–2025."
+#| echo: false
+
+# Apply result classification to all original observations
+quality_all <- bind_rows(
+  "2023" = check_ph_validity(raw_data_23),
+  "2024" = check_ph_validity(raw_data_24),
+  "2025" = check_ph_validity(raw_data_25),
+  .id = "Year"
+)
+
+# Select pH observations
+ph_data <- quality_all |>
+  filter(
+    as.character(determinand.notation) %in%
+      c("61", "0061")
+  )
+
+# Summarise result types and validity
+ph_validity_summary <- ph_data |>
+  count(
+    Year,
+    Result_Type,
+    pH_Validity,
+    name = "Observations"
+  )
+
+knitr::kable(ph_validity_summary)
+```
+
+## Limitation in the Data
+
+The data is only used to analyze, Is the water quality effected over time at that specific time or not, but through data we cannot analyze or get conclusion why the water is effected or not effected. The second limitation is that it is sample data and collected from each and every sub-location, may we miss some of the effective region's which contribute effectivily to our research or conclusion.
+
+# Data Processing
+
+In the data processing we have to filter the data which we needed for our analysis that stakeholder can easily identify what's going on and get direct conclusion from it and also prevent us from hand-overing a false analysis, if we have any null, missing or zero values.
+The following step's have done for preprocessing or cleaning the data:
+
+## Filtered Data of Sub-Area
+
+We filtered the data by subarea first because we avoid the filtering the data by area and region because there having no same name regions or area's in the dataset. We filtered because we don't need to analyze the the other location, because stakeholder need this specific location, and this will also save our time and extra computation as well. Below are the result's of filtering the data according to the sub-area:
+
+```{r}
+#| label: tbl-filtered-subarea
+#| tbl-cap: "Geographic filtering summary (2023–2025)."
+#| echo: false
+
+subarea_summary <- filtered_data_table |>
+  mutate(Retained_Percentage = round(
+      (Filtered_data_rows /
+         Unfiltered_data_total_rows) * 100,
+      2
+    )
+  )
+
+knitr::kable(subarea_summary)
+```
+
+As shown in the @tbl-filtered-subarea that, when we filtered how many row's remained and also their is a percentage along side as you can see in the table.
+
+
+## Filtering data of pH
+
+Now in this we filtered the data to get the pH level data of that specific sub-area, following below are the summary of the filtered data:
+
+```{r}
+#| label: tbl-filtered-ph
+#| tbl-cap: "Number of pH observations retained after filtering."
+#| echo: false
+
+ph_filter_summary <- filtered_data_notation |>
+  mutate(
+    Retained_Percentage = round(
+      (Filtered_data_rows /
+         Unfiltered_data_total_rows) * 100,
+      2
+    )
+  )
+
+knitr::kable(ph_filter_summary)
+```
+
+In the @tbl-filtered-ph show's that when we filtered according to the pH level of water so how much data is being remained and there is an percentage also mentioned in table alongside.
+
+```{r}
+#| label: fig-ph-filtering
+#| fig-cap: "Comparison of groundwater observations and selected pH observations."
+#| echo: False
+
+ggplot(data = ph_filter_summary, aes(x = factor(Year), y = Filtered_data_rows)) + geom_col(aes(fill = factor(Year))) + 
+  geom_col(aes(fill = factor(Year))) + labs(
+    title = "Groundwater pH Observations (2023 - 2025)",
+    x = "Year", y = "Number of pH observation", 
+    fill = "Year"
+  ) + theme_minimal()
+```
+
+In the above @fig-ph-filtering you can see that how much desirable data we obtained by filtering which is required for our research.
+
+## Feature Selection
+
+We removed the irrelevant feature's which didn't having any relation with our result's or not useful for our analysis.
+
+```{r}
+#| label: tbl-feature-selection
+#| tbl-cap: "Features retained and removed during preprocessing."
+#| echo: false
+
+# getting the original and preprocessed feature names
+original_features <- names(pH_data_23_to_25)
+selected_features <- names(combined_ph)
+
+# creating a summary table of feature selection
+feature_summary <- tibble(
+  Feature = original_features,
+
+  Decision = ifelse(
+    original_features %in% selected_features,
+    "Retained",
+    "Removed"
+  )
+)
+
+knitr::kable(feature_summary)
+```
+
+## Feature engineering of Temporal Variable
+
+As per the requirement of the client we have now to do the feature engineering of the **phenomenonTime** variable of the dataset, and will create a new feature name **Year**.
+
+```{r}
+#| label: tbl-year-summary
+#| tbl-cap: "Year distribution after feature engineering."
+#| echo: false
+
+# checking the number of observations for each year
+year_summary <- combined_ph |>
+  count(Year, name = "Total_Observations") |>
+  arrange(Year)
+
+knitr::kable(year_summary)
+```
+
+## Why we take these steps of pre-processing?
+
+The steps which are taken, which are mentioned is been taken according to the stakeholder requirements, following are the reasons:
+
+- To gather the desirable data, where stakeholder is interest and they needed.
+
+- To check the quality of data that, Is there any missing value's, null values or any other issue so we have to fix it, becuase it can effectivily effect the result's or outcome of the data analysis and research and most important may we get wrong conclusion from the data.
+
+- The stakeholder is interested in the pH level, whereas we also check the values of the pH level that it is between 0 and 14.
+
+- We feature engineered the variable **phenomenonTime**, because stakeholder want to analyze it according to the year.
+
+- We filtered data, because to make the analysis simple and provide the simple solution and also to remove the irrelevant data from the analysis which may lead our stakeholder toward confusion. Second reason is o save the time and prevent us from been processing the extra data, which maybe costly as well.
+
+## How do preprocessing steps effect the analysis?
+
+The preprocessing steps are very effective because it can prevent us from being generating a false or wrong analysis and conclusion like we didn't check the zero, null values or validity so the whole analysis will be not correct and will effectivily effect our visualizations and statistical summaries. The other reason is to be stick to the point, which can also prevent stakeholder from confusion, save time and cost effective as well.
+
+## Assumptions about the data in your processing steps and what are they and how do they affect your analysis?
+
+Through the pre-processing we concluded that the data quality is good we didn't find any issue such as null, zero or missing values. In the pH level we validate it so it was perfectly fine between the 0 to 14 range.
+
+If there were any missing values, null or zero values, so we take a step according to the research and data like in some scenrio we may fill data using mean, median or mode or we may remove it. If the pH level having some issue's like above or below the range so again it depend's on requirement's and scenrio, either we have to drop or search same data some where else and fill it or to use some techniques to fill it on synthetic way.
+
+# Modelling and analysis
+
+For the modeling and analysis, We have to  do the following methods:
+
+## Annual Descriptive statistics:
+
+In the annual descriptive statistics we will summarise and will get insight's from the median pH, mean of the pH, standard deviation of pH and max and min value of pH.
+
+It is related to our research question because it will give us insight's about that, **How does pH differ between 2023, 2024 and 2025?
+
+The following are used to answer us:
+
+- Mean is to show the overall average of the pH Value.
+- Median is used because may the mean is sensitive to the outlier so that's and also to know the middle value.
+- Standard deviation is to know about that pH value how much vary each year.
+
+**Limitation** of it, as you can see that there is not equal number's of observation in the three dataset which may effect the observation.
+
+- **Used all three that only using mean may could hides the difference of distribution.**
+
+## Boxplot's 
+
+We will use the box plot to compare the pH distribution visually and get some useful insight's easily. It will help us to addressed the research question that **Did the central pH or it's spread change or not?** 
+
+- I choosed the box plot because it show's us the median. spread and if there any unusual pH measurements together, so the question is that why you again choosed that plot because already get these result's through the descriptive statistic but it can show us visually, so may stakeholder may interest in the graph's.
+- It show's also that how indivdual measurements vary around the centre.
+- It will also allow stakeholder to easily compare the three year's data.
+
+**Limitation** of it, that it will not show how the pH level changed at the same monitoring location if exist.
+
+## Bar-Chart
+
+In this we will using the frequency, that how much the pH_level decreased, increased or in-between the range. It will help us to contribute to the research question and conclusion, that Is the water quality become worse over-time or it improved.
+
+- I selected the bar chart because to visualize the the difference between the increase, decrease, and unchanged each year.
+- It also allow the stakeholder to compare the number of the locations in the each category.
+
+**Limitation** is that it may show the number of locations and how much is increased, decreased, or unchange but that how much the actual size of pH is changed.
+
+## Matched monitoring site comparism
+
+In this we have to matched the monitoring site's in the three dataset, which can help us to identify that in how many location's did median pH increased, decreased, or remained approximately equal.
+
+- May some locations have multiple measurements in one year so we calculated the median per location.
+
+**Limitation** is that we cannot show per-location comparism, and small changes may count as difference but may it not be count difference in the pH-level aspect's.
+
+## Groundwater pH Reference Interval
+
+In this we will get the range of good quality water and bad and will compare. It can be addressed our research question strong to tell the stakeholder, Is the water quality of pH level is effected or not with respect to time.
+
+- That stakeholder can easily conclude that either effect or not.
+- I selected 6.5 to 8.5 interval to provide way to compare the pH measurement's.
+- I also then calculate the percentage to make the difference easier.
+
+**Limitation** is that it doesn't tell us that if that interval is so the ground water quality is good because there is also other aspect's as well which we need to see of water to strongly conclude the conclusion of water quality.
+
+# Evaluation
+
+In this phase, we evaluate the results of our analysis and discuss
+how well they answer the stakeholder's research question.
+
+## Annual Descriptive Statistics
+
+We calculated the mean, median, standard deviation, minimum and
+maximum pH values to compare groundwater pH between 2023 and 2025.
+
+```{r}
+#| label: tbl-annual-ph
+#| tbl-cap: "Annual groundwater pH descriptive statistics (2023–2025)."
+#| echo: false
+
+knitr::kable(annual_ph_summary)
+```
+
+As we can see in the @tbl-annual-ph, that from the 2023 to 2024 the pH-level on of the water was slightly increased, after on in the 2025 the pH level of the water is being decreased as compare to the 2024 year. However, the standard deviation of the three year's also highlight us that in the 2023 the pH level of the that sub-area was very different from each other, but however, in the 2024 and 2025 the pH level of the water is approximately same but more difference from 2023 of both year's, which show's us that the water pH level in the 2023, of some area's was fine but after time it is effecting. However, mean and median just tell us that most of the pH level of that sub-area is near to 7.
+
+## Annual pH Distribution
+
+A boxplot was used to compare the distribution and variation of groundwater pH between 2023, 2024 and 2025.
+
+```{r}
+#| label: fig-annual-ph
+#| fig-cap: "Distribution of groundwater pH from 2023 to 2025."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+
+ggplot(
+  data = valid_ph,
+  aes(x = factor(Year), y = pH_Value)
+) +
+  geom_boxplot(
+    fill = "steelblue",
+    alpha = 0.6,
+    outlier.shape = NA
+  ) +
+  geom_jitter(
+    width = 0.1,
+    alpha = 0.3
+  ) +
+  labs(
+    title = "Groundwater pH Distribution (2023–2025)",
+    x = "Year",
+    y = "pH Level"
+  ) +
+  theme_minimal()
+```
+
+The @fig-annual-ph shows that groundwater pH remained stable means not too much effected  between 2023 and 2025. Whereas, the median is slightly increased from 7.34 in 2023 to 7.40 in 2024 and remain same in the 2025. The main point is that graph show's us a greater variation in the 2023 compared with 2024, where some high and low pH values were been observed across all three year's.
+
+## Matched Monitoring Location Comparison
+
+We compared the annual median pH at monitoring locations observed
+in consecutive years.
+
+The comparisons were performed between 2023–2024 and 2024–2025.
+
+A positive difference was classified as an increase, a negative
+difference as a decrease, and a zero difference as unchanged.
+
+```{r}
+#| label: tbl-ph-change
+#| tbl-cap: "Year-to-year comparison of groundwater pH at matched monitoring locations."
+#| echo: false
+
+knitr::kable(ph_change_summary)
+```
+
+## Visualization of pH Changes
+
+A bar chart was used to show the number of monitoring locations
+where the median pH increased, decreased or remained unchanged
+between consecutive years.
+
+```{r}
+#| label: fig-ph-change
+#| fig-cap: "Changes in median groundwater pH at matched monitoring locations."
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+
+# preparing the comparison summary for visualization
+ph_plot_summary <- bind_rows(
+  ph_change_summary |>
+    transmute(
+      Comparison,
+      Change = "Increased",
+      Locations = Increased
+    ),
+
+  ph_change_summary |>
+    transmute(
+      Comparison,
+      Change = "Decreased",
+      Locations = Decreased
+    ),
+
+  ph_change_summary |>
+    transmute(
+      Comparison,
+      Change = "Unchanged",
+      Locations = Unchanged
+    )
+)
+
+# plotting the monitoring location changes
+ggplot(
+  data = ph_plot_summary,
+  aes(x = Comparison, y = Locations, fill = Change)
+) +
+  geom_col(
+    position = "dodge",
+    width = 0.7
+  ) +
+  labs(
+    title = "Groundwater pH Changes Between Years",
+    x = "Year Comparison",
+    y = "Number of Monitoring Locations",
+    fill = "pH Change"
+  ) +
+  theme_minimal()
+```
+
+The @fig-ph-change shows the changes in the median of the pH at the monitering location. However, between the 2023 and 2024, pH increased at 18 locations, and decrease in 12 locations and not changed in the 3 locations. While, 2024 to 2025, pH increase in the 17 locations, and decrease at 22 location's and the unchanged is same to 2023 to 2024 which is 3. So increased in the first period and then decreased in the second period.
+
+## Groundwater pH Reference Interval
+
+A reference interval of 6.5–8.5 was selected to explore
+how recorded groundwater pH varied across monitoring locations.
+
+The number and percentage of locations within this interval
+were compared between 2023 and 2025.
+
+```{r}
+#| label: tbl-ph-range
+#| tbl-cap: "Monitoring locations classified by annual median pH using a selected reference interval."
+#| echo: false
+
+knitr::kable(ph_range_summary)
+```
+As shown in the @tbl-ph-range show's that the water quality with respect to pH level is been improved from 2023 to 2025. Where we can see that approximately the 84.2% were within the good pH-range of water, and 2025 this is approximately 96%, which show's that water quality with respect to pH-level is been improved.
+
+## Evaluation of the Research Question
+
+### What do the results say about the research question?
+
+The result's show that the groundwater pH level of water is relatively been stable between 2023 to 2025. However, the median is increased but not too much slight from 7.34 to 7.40, but this show's that mean and median is within the range good pH-level range which is 6.5 to 8.5. So the result's say's that water quality with respect to pH-level from 2023 to 2025 is been improved, where in the 2023 84.2% was in the good range, in 2024 92.9% and in 2025 it is 96% (note: percentage is calculated with respect to each year observation's).
+
+
+
+### Were the success criteria achieved?
+
+The success criteria of the project is been achieved by clearing presenting the statistical summaries and visualization, which show's that how the groundwater in that specific sub-area varied between 2023 to 2025. Whereas, the results show's that water quality wiith respect to pH-level is been improved as compare to 2023 in 2025.
+
+### How reliable are the results and what are the limitations?
+
+This study only cover's the three year's data, which may not enough to clearly highlight or strongly support our conclusion. Second limitation is that only pH level of water doesn't determine that water quality is been improved.
+
+### How could the analysis be improved in the future?
+
+The future work will be that to work on more temporal data and more samples. Also having the record or data of that specific area urbanization and industrialisation, land use and other eco- friendly thing that we can easily conclude if it effect or not so why.
+
+# Deployment and communication
+
+## The implication of the result's for the stakeholder
+
+The result's show's that the pH-level is relatively stabled and water quality in that specific subarea was been improved. The stakeholder ned for further finding's to collect more samples, and some other data of the sub-area like the industialization, land use, urbanization and other aspects.
+
+## How can the results be communicated to a non-technical audience?
+
+The result's can be communicated through the statistical table's and visualization's such as bar-plot and box-plot as well, whereas, all are been well explained. 
+
+## Overall story of the analysis
+
+We analyzed the three year data, accoordingly to the specific sub-area and pH-level as per the requirement of the stakeholder performed cleaning, validation and use of statistical summarise and visualizations to know the change in the pH-level over time accross the monitoring location's.
+
+Whereas the analysis is relatively found thhe small change in the level of pH. But somehow we conclude that pH-level is been improved of the water.
